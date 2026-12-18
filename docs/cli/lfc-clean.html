@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.9. lfc-clean: Delete unused files from local cache &#8212; lfc: a git extension for large files</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <script src="../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+    <link rel="icon" href="../_static/NASA_logo_icon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.10. lfc-config: View or set LFC config variables" href="lfc-config.html" />
+    <link rel="prev" title="3.8. lfc-checkout: Check out a large file from cache" href="lfc-checkout.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="lfc-config.html" title="3.10. lfc-config: View or set LFC config variables"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="lfc-checkout.html" title="3.8. lfc-checkout: Check out a large file from cache"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U"><span class="section-number">3. </span>User Manual: LFC Command Line Interface</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.9. </span><code class="docutils literal notranslate"><span class="pre">lfc-clean</span></code>: Delete unused files from local cache</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="lfc-clean-delete-unused-files-from-local-cache">
+<span id="module-lfc.clidoc.lfc_clean"></span><h1><span class="section-number">3.9. </span><code class="docutils literal notranslate"><span class="pre">lfc-clean</span></code>: Delete unused files from local cache<a class="headerlink" href="#lfc-clean-delete-unused-files-from-local-cache" title="Link to this heading">¶</a></h1>
+<p>This function deletes files from the local cache that are not pointed</p>
+<p>to by any current <code class="docutils literal notranslate"><span class="pre">.lfc</span></code> file (see <code class="docutils literal notranslate"><span class="pre">lfc</span> <span class="pre">ls-files</span></code>) as long as they</p>
+<p>are present on the remote cache. This means any file removed from the</p>
+<p>local cache can be restored, if needed, using <code class="docutils literal notranslate"><span class="pre">lfc</span> <span class="pre">pull</span></code>.</p>
+<dl class="field-list">
+<dt class="field-odd">Usage<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>lfc-clean<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Options<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="option-list">
+<dt><kbd><span class="option">--help</span>, <span class="option">-h</span></kbd></dt>
+<dd><p>Display this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--remote</span>, <span class="option">-r <var>REMOTE</var></span></kbd></dt>
+<dd><p>Use LFC remote named <em>REMOTE</em> (else use default remote)</p>
+</dd>
+<dt><kbd><span class="option">--quiet</span>, <span class="option">-q</span></kbd></dt>
+<dd><p>Reduce STDOUT</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/NASA_logo.png" alt="Logo of lfc"/>
+            </a></p>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="lfc-checkout.html"
+                          title="previous chapter"><span class="section-number">3.8. </span><code class="docutils literal notranslate"><span class="pre">lfc-checkout</span></code>: Check out a large file from cache</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="lfc-config.html"
+                          title="next chapter"><span class="section-number">3.10. </span><code class="docutils literal notranslate"><span class="pre">lfc-config</span></code>: View or set LFC config variables</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/cli/lfc-clean.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="lfc-config.html" title="3.10. lfc-config: View or set LFC config variables"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="lfc-checkout.html" title="3.8. lfc-checkout: Check out a large file from cache"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" ><span class="section-number">3. </span>User Manual: LFC Command Line Interface</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.9. </span><code class="docutils literal notranslate"><span class="pre">lfc-clean</span></code>: Delete unused files from local cache</a></li> 
+      </ul>
+    </div>
+
+  <div class="footer">
+    <i> Ames SLS CFD Team </i>
+  </div>
+
+
+  </body>
+</html>

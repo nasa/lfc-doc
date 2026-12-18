@@ -1,27 +1,26 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.12. lfc-auto-pull: Pull all mode-2 files &#8212; lfc: a git extension for large files</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/sphinx_highlight.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
+    <title>3.18. lfc-auto-pull: Pull all mode-2 files &#8212; lfc: a git extension for large files</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <script src="../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <link rel="icon" href="../_static/NASA_logo_icon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="3.13. lfc-auto-push: Push all mode-2 files" href="lfc-auto-push.html" />
-    <link rel="prev" title="3.11. lfc-clone: Clone a repo (using git) and pull all mode-2 LFC files" href="lfc-clone.html" /> 
+    <link rel="next" title="3.19. lfc-auto-push: Push all mode-2 files" href="lfc-auto-push.html" />
+    <link rel="prev" title="3.17. lfc-uncache: Remove large file(s) from cache if working copy present" href="lfc-uncache.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -31,14 +30,14 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="lfc-auto-push.html" title="3.13. lfc-auto-push: Push all mode-2 files"
+          <a href="lfc-auto-push.html" title="3.19. lfc-auto-push: Push all mode-2 files"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="lfc-clone.html" title="3.11. lfc-clone: Clone a repo (using git) and pull all mode-2 LFC files"
+          <a href="lfc-uncache.html" title="3.17. lfc-uncache: Remove large file(s) from cache if working copy present"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U"><span class="section-number">3. </span>User Manual: LFC Command Line Interface</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.12. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.18. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files</a></li> 
       </ul>
     </div>  
 
@@ -47,28 +46,29 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <span class="target" id="module-lfc.clidoc.lfc_autopull"></span><section id="lfc-auto-pull-pull-all-mode-2-files">
-<h1><span class="section-number">3.12. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files<a class="headerlink" href="#lfc-auto-pull-pull-all-mode-2-files" title="Permalink to this heading">¶</a></h1>
-<p>This command can only be run in a WORKING repo. It will pull the latest
-version of all mode-2 files. It will not pull any old versions of large
-files. This can be configured to be either all large files (modes 1 and
-2) or no large files.</p>
-<p>This command is triggered automatically after <code class="docutils literal notranslate"><span class="pre">git-pull</span></code> if the LFC
-hooks are installed.</p>
+  <section id="lfc-auto-pull-pull-all-mode-2-files">
+<span id="module-lfc.clidoc.lfc_autopull"></span><h1><span class="section-number">3.18. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files<a class="headerlink" href="#lfc-auto-pull-pull-all-mode-2-files" title="Link to this heading">¶</a></h1>
+<p>This command can only be run in a WORKING repo. It will pull the latest</p>
+<p>version of all mode-2 files. It will not pull any old versions of large</p>
+<p>files. This can be configured to be either all large files (modes 1 and</p>
+<ol class="arabic simple" start="2">
+<li><p>or no large files.</p></li>
+</ol>
+<p>This command is triggered automatically after <code class="docutils literal notranslate"><span class="pre">git-pull</span></code> if the LFC</p>
+<p>hooks are installed.</p>
 <dl class="field-list">
 <dt class="field-odd">Usage<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>lfc<span class="w"> </span>auto-pull
+<dd class="field-odd"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>lfc-auto-pull<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
 </pre></div>
 </div>
 </dd>
 <dt class="field-even">Options<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="option-list">
-<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dt><kbd><span class="option">--help</span>, <span class="option">-h</span></kbd></dt>
 <dd><p>Display this help message and exit</p>
 </dd>
-<dt><kbd><span class="option">-r</span>, <span class="option">--remote <var>REMOTE</var></span></kbd></dt>
-<dd><p>Use remote cache named <em>REMOTE</em> (w/o <code class="docutils literal notranslate"><span class="pre">-r</span></code> flag, use default
-remote)</p>
+<dt><kbd><span class="option">--remote</span>, <span class="option">-r <var>REMOTE</var></span></kbd></dt>
+<dd><p>Use LFC remote named <em>REMOTE</em> (else use default remote)</p>
 </dd>
 </dl>
 </dd>
@@ -80,20 +80,20 @@ remote)</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/NASA_logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/NASA_logo.png" alt="Logo of lfc"/>
             </a></p>
   <div>
     <h4>Previous topic</h4>
-    <p class="topless"><a href="lfc-clone.html"
-                          title="previous chapter"><span class="section-number">3.11. </span><code class="docutils literal notranslate"><span class="pre">lfc-clone</span></code>: Clone a repo (using git) and pull all mode-2 LFC files</a></p>
+    <p class="topless"><a href="lfc-uncache.html"
+                          title="previous chapter"><span class="section-number">3.17. </span><code class="docutils literal notranslate"><span class="pre">lfc-uncache</span></code>: Remove large file(s) from cache if working copy present</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
     <p class="topless"><a href="lfc-auto-push.html"
-                          title="next chapter"><span class="section-number">3.13. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-push</span></code>: Push all mode-2 files</a></p>
+                          title="next chapter"><span class="section-number">3.19. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-push</span></code>: Push all mode-2 files</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -102,7 +102,7 @@ remote)</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -110,13 +110,13 @@ remote)</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -126,14 +126,14 @@ remote)</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="lfc-auto-push.html" title="3.13. lfc-auto-push: Push all mode-2 files"
+          <a href="lfc-auto-push.html" title="3.19. lfc-auto-push: Push all mode-2 files"
              >next</a> |</li>
         <li class="right" >
-          <a href="lfc-clone.html" title="3.11. lfc-clone: Clone a repo (using git) and pull all mode-2 LFC files"
+          <a href="lfc-uncache.html" title="3.17. lfc-uncache: Remove large file(s) from cache if working copy present"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" ><span class="section-number">3. </span>User Manual: LFC Command Line Interface</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.12. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files</a></li> 
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.18. </span><code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files</a></li> 
       </ul>
     </div>
 

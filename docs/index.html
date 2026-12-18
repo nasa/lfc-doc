@@ -1,26 +1,25 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>lfc: A git extension for large files &#8212; lfc: a git extension for large files</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <script src="_static/documentation_options.js?v=72d88caf"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=6dbb43f8"></script>
     <link rel="icon" href="_static/NASA_logo_icon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="1. Getting started with LFC" href="examples/getting-started.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -43,7 +42,7 @@
           <div class="body" role="main">
             
   <section id="lfc-a-git-extension-for-large-files">
-<h1><code class="docutils literal notranslate"><span class="pre">lfc</span></code>: A git extension for large files<a class="headerlink" href="#lfc-a-git-extension-for-large-files" title="Permalink to this heading">¶</a></h1>
+<h1><code class="docutils literal notranslate"><span class="pre">lfc</span></code>: A git extension for large files<a class="headerlink" href="#lfc-a-git-extension-for-large-files" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">lfc</span></code>, which stands for “Large File Control,” is an add-on for
 <a class="reference external" href="https://git-scm.com/">git</a> that provides a method of tracking large files in
 git repositories. It is inspired by <a class="reference external" href="https://dvc.org">dvc</a> but is simpler and
@@ -88,21 +87,72 @@ the repo.</p></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/getting-started.html">1. Getting started with LFC</a></li>
 <li class="toctree-l1"><a class="reference internal" href="story.html">2. The story of <code class="docutils literal notranslate"><span class="pre">lfc</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="cli/index.html">3. User Manual: LFC Command Line Interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-init.html">3.1. <code class="docutils literal notranslate"><span class="pre">lfc-init</span></code>: Initialize LFC repo</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-remote.html">3.2. <code class="docutils literal notranslate"><span class="pre">lfc-remote</span></code>: Show or set URL to an LFC remote cache</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-add.html">3.3. <code class="docutils literal notranslate"><span class="pre">lfc-add</span></code>: Add or update a large file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-pull.html">3.4. <code class="docutils literal notranslate"><span class="pre">lfc-pull</span></code>: Retrieve and checkout one or more large files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-push.html">3.5. <code class="docutils literal notranslate"><span class="pre">lfc-push</span></code>: Push one or more large files to remote cache</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-checkout.html">3.6. <code class="docutils literal notranslate"><span class="pre">lfc-checkout</span></code>: Check out a large file from cache</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-config.html">3.7. <code class="docutils literal notranslate"><span class="pre">lfc-config</span></code>: View or set LFC config variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-show.html">3.8. <code class="docutils literal notranslate"><span class="pre">lfc-show</span></code>: Print contents of a large file to STDOUT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-ls-files.html">3.9. <code class="docutils literal notranslate"><span class="pre">lfc-ls-files</span></code>: List large files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-set-mode.html">3.10. <code class="docutils literal notranslate"><span class="pre">lfc-set-mode</span></code>: Set the mode of one or more LFC files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-clone.html">3.11. <code class="docutils literal notranslate"><span class="pre">lfc-clone</span></code>: Clone a repo (using git) and pull all mode-2 LFC files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-auto-pull.html">3.12. <code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-auto-push.html">3.13. <code class="docutils literal notranslate"><span class="pre">lfc-auto-push</span></code>: Push all mode-2 files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-install-hooks.html">3.14. <code class="docutils literal notranslate"><span class="pre">lfc-install-hooks</span></code>: Install LFC git-hooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli/lfc-replace-dvc.html">3.15. <code class="docutils literal notranslate"><span class="pre">lfc-replace-dvc</span></code>: Replace any DVC settings and file names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc.html">3.1. <code class="docutils literal notranslate"><span class="pre">lfc</span></code>: Large File Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-init.html">3.2. <code class="docutils literal notranslate"><span class="pre">lfc-init</span></code>: Initialize LFC repo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-remote.html">3.3. <code class="docutils literal notranslate"><span class="pre">lfc-remote</span></code>: Show or set URL for an LFC remote cache</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-add.html">3.4. <code class="docutils literal notranslate"><span class="pre">lfc-add</span></code>: Add or update a large file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-publish.html">3.5. <code class="docutils literal notranslate"><span class="pre">lfc-publish</span></code>: Add and push one or more large files to remote cache</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-pull.html">3.6. <code class="docutils literal notranslate"><span class="pre">lfc-pull</span></code>: Retrieve and checkout one or more large files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-push.html">3.7. <code class="docutils literal notranslate"><span class="pre">lfc-push</span></code>: Push one or more large files to remote cache</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-checkout.html">3.8. <code class="docutils literal notranslate"><span class="pre">lfc-checkout</span></code>: Check out a large file from cache</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-clean.html">3.9. <code class="docutils literal notranslate"><span class="pre">lfc-clean</span></code>: Delete unused files from local cache</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-config.html">3.10. <code class="docutils literal notranslate"><span class="pre">lfc-config</span></code>: View or set LFC config variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-show.html">3.11. <code class="docutils literal notranslate"><span class="pre">lfc-show</span></code>: Print contents of a large file to STDOUT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-ls-files.html">3.12. <code class="docutils literal notranslate"><span class="pre">lfc-ls-files</span></code>: List large files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-status.html">3.13. <code class="docutils literal notranslate"><span class="pre">lfc-status</span></code>: Show modified large files and stray ignored files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-set-mode.html">3.14. <code class="docutils literal notranslate"><span class="pre">lfc-set-mode</span></code>: Set the mode of one or more LFC files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-clone.html">3.15. <code class="docutils literal notranslate"><span class="pre">lfc-clone</span></code>: Clone a repo (using git) and pull all mode-2 LFC files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-uncache.html">3.16. <code class="docutils literal notranslate"><span class="pre">lfc-uncache</span></code>: Remove large file(s) from cache if working copy present</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-auto-pull.html">3.17. <code class="docutils literal notranslate"><span class="pre">lfc-auto-pull</span></code>: Pull all mode-2 files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-auto-push.html">3.18. <code class="docutils literal notranslate"><span class="pre">lfc-auto-push</span></code>: Push all mode-2 files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-install-hooks.html">3.19. <code class="docutils literal notranslate"><span class="pre">lfc-install-hooks</span></code>: Install LFC git-hooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli/lfc-replace-dvc.html">3.20. <code class="docutils literal notranslate"><span class="pre">lfc-replace-dvc</span></code>: Replace any DVC settings and file names</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">4. LFC 1.6.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#bug-fixes-and-improvements">4.1. Bug fixes and improvements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-5-0">5. LFC 1.5.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id1">5.1. Bug fixes and improvements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-4-1">6. LFC 1.4.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">6.1. Bug fixes and improvements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-4-0">7. LFC 1.4.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#new-features">7.1. New features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id3">7.2. Bug fixes and improvements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-3-1">8. LFC 1.3.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id4">8.1. Bug fixes and improvements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-3-0">9. LFC 1.3.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id5">9.1. New features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id6">9.2. Bug fixes and improvements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-2-3">10. LFC 1.2.3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id7">10.1. New features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-2-2">11. LFC 1.2.2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id8">11.1. Bug fixes and improvements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-2-1">12. LFC 1.2.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id9">12.1. New features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-2-0">13. LFC 1.2.0</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id10">13.1. New features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html#lfc-1-1-3">14. LFC 1.1.3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id11">14.1. New features</a></li>
 </ul>
 </li>
 </ul>
@@ -113,7 +163,6 @@ the repo.</p></li>
 <li class="toctree-l1"><a class="reference internal" href="api/lfc.html"><code class="docutils literal notranslate"><span class="pre">lfc</span></code>: A git extension to track large files</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/cli.html"><code class="docutils literal notranslate"><span class="pre">cli</span></code>: Command-line interface to <code class="docutils literal notranslate"><span class="pre">lfc</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/lfcrepo.html"><code class="docutils literal notranslate"><span class="pre">lfcrepo</span></code>: Interface to git repos with large-file control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/lfcclone.html"><code class="docutils literal notranslate"><span class="pre">lfcclone</span></code>: Command-line interface for <code class="docutils literal notranslate"><span class="pre">lfc-clone</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/lfcerror.html"><code class="docutils literal notranslate"><span class="pre">lfcerror</span></code>: Errors for <code class="xref py py-mod docutils literal notranslate"><span class="pre">lfc</span></code> modules</a></li>
 </ul>
 </li>
@@ -133,7 +182,7 @@ the repo.</p></li>
 </ul>
 </div>
 <section id="indices-and-tables">
-<h2>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this heading">¶</a></h2>
+<h2>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
 <li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
@@ -178,10 +227,10 @@ AGREEMENT.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="#">
-              <img class="logo" src="_static/NASA_logo.png" alt="Logo"/>
+              <img class="logo" src="_static/NASA_logo.png" alt="Logo of lfc"/>
             </a></p>
   <div>
     <h3><a href="#">Table of Contents</a></h3>
@@ -205,7 +254,7 @@ AGREEMENT.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -213,13 +262,13 @@ AGREEMENT.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.13. lfc-status: Show modified large files and stray ignored files &#8212; lfc: a git extension for large files</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <script src="../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+    <link rel="icon" href="../_static/NASA_logo_icon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.14. lfc-set-mode: Set the mode of one or more LFC files" href="lfc-set-mode.html" />
+    <link rel="prev" title="3.12. lfc-ls-files: List large files" href="lfc-ls-files.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="lfc-set-mode.html" title="3.14. lfc-set-mode: Set the mode of one or more LFC files"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="lfc-ls-files.html" title="3.12. lfc-ls-files: List large files"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U"><span class="section-number">3. </span>User Manual: LFC Command Line Interface</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.13. </span><code class="docutils literal notranslate"><span class="pre">lfc-status</span></code>: Show modified large files and stray ignored files</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="lfc-status-show-modified-large-files-and-stray-ignored-files">
+<span id="module-lfc.clidoc.lfc_status"></span><h1><span class="section-number">3.13. </span><code class="docutils literal notranslate"><span class="pre">lfc-status</span></code>: Show modified large files and stray ignored files<a class="headerlink" href="#lfc-status-show-modified-large-files-and-stray-ignored-files" title="Link to this heading">¶</a></h1>
+<p>This command can only be run in a WORKING repo. It first lists any</p>
+<p>large files whose working copy differs from the version recorded in</p>
+<p>the corresponding <code class="docutils literal notranslate"><span class="pre">.lfc</span></code> file. These are files that need to be</p>
+<p>updated using <code class="docutils literal notranslate"><span class="pre">lfc</span> <span class="pre">add</span></code>. Large files that are not checked out are</p>
+<p>not reported.</p>
+<p>Then it lists any files that are ignored by git but are not inside an</p>
+<p>ignored folder and are not tracked by LFC. These may be large files</p>
+<p>that should be added using <code class="docutils literal notranslate"><span class="pre">lfc</span> <span class="pre">add</span></code>.</p>
+<p>Only files in the current folder or a subfolder thereof are checked.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">-s</span></code>, each file is printed on one line with a one-letter status</p>
+<p>code, <code class="docutils literal notranslate"><span class="pre">M</span></code> for a modified large file or <code class="docutils literal notranslate"><span class="pre">U</span></code> for an ignored file</p>
+<p>not tracked by LFC.</p>
+<dl class="field-list">
+<dt class="field-odd">Usage<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>lfc-status<span class="w"> </span><span class="o">[</span>PAT1<span class="w"> </span><span class="o">[</span>PAT2<span class="o">]]</span><span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Arguments<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>PAT1</strong>: First pattern for large files to check
+<strong>PAT2</strong>: Second pattern for large files to check</p>
+</dd>
+<dt class="field-odd">Options<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="option-list">
+<dt><kbd><span class="option">--help</span>, <span class="option">-h</span></kbd></dt>
+<dd><p>Display this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--mode</span></kbd></dt>
+<dd><p>LFC-mode to use {1} | 2 | 3</p>
+</dd>
+<dt><kbd><span class="option">-1</span></kbd></dt>
+<dd><p>Limit operations to mode-1 files</p>
+</dd>
+<dt><kbd><span class="option">-2</span></kbd></dt>
+<dd><p>Limit operations to mode-2 files</p>
+</dd>
+<dt><kbd><span class="option">-3</span></kbd></dt>
+<dd><p>Create a link to cache file instead of copy</p>
+</dd>
+<dt><kbd><span class="option">--short</span>, <span class="option">-s</span></kbd></dt>
+<dd><p>Give output in short format</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/NASA_logo.png" alt="Logo of lfc"/>
+            </a></p>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="lfc-ls-files.html"
+                          title="previous chapter"><span class="section-number">3.12. </span><code class="docutils literal notranslate"><span class="pre">lfc-ls-files</span></code>: List large files</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="lfc-set-mode.html"
+                          title="next chapter"><span class="section-number">3.14. </span><code class="docutils literal notranslate"><span class="pre">lfc-set-mode</span></code>: Set the mode of one or more LFC files</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/cli/lfc-status.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="lfc-set-mode.html" title="3.14. lfc-set-mode: Set the mode of one or more LFC files"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="lfc-ls-files.html" title="3.12. lfc-ls-files: List large files"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" ><span class="section-number">3. </span>User Manual: LFC Command Line Interface</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">3.13. </span><code class="docutils literal notranslate"><span class="pre">lfc-status</span></code>: Show modified large files and stray ignored files</a></li> 
+      </ul>
+    </div>
+
+  <div class="footer">
+    <i> Ames SLS CFD Team </i>
+  </div>
+
+
+  </body>
+</html>

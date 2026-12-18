@@ -1,27 +1,26 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>shellutils: System calls with STDOUT capture, SFTP, and more &#8212; lfc: a git extension for large files</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/sphinx_highlight.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <script src="../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <link rel="icon" href="../_static/NASA_logo_icon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Links to built-in Python features" href="python.html" />
     <link rel="prev" title="gitutils.giterror: Errors for gitutils Git repo tools" href="gitutils/giterror.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -46,8 +45,8 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <span class="target" id="module-lfc._vendor.gitutils._vendor.shellutils"></span><section id="shellutils-system-calls-with-stdout-capture-sftp-and-more">
-<h1><code class="docutils literal notranslate"><span class="pre">shellutils</span></code>: System calls with STDOUT capture, SFTP, and more<a class="headerlink" href="#shellutils-system-calls-with-stdout-capture-sftp-and-more" title="Permalink to this heading">¶</a></h1>
+  <section id="shellutils-system-calls-with-stdout-capture-sftp-and-more">
+<span id="module-lfc._vendor.gitutils._vendor.shellutils"></span><h1><code class="docutils literal notranslate"><span class="pre">shellutils</span></code>: System calls with STDOUT capture, SFTP, and more<a class="headerlink" href="#shellutils-system-calls-with-stdout-capture-sftp-and-more" title="Link to this heading">¶</a></h1>
 <p>This module mainly provides two types of tools:</p>
 <blockquote>
 <div><ul class="simple">
@@ -127,8 +126,12 @@ running arbitrary code by writing the command to STDIN.</p>
 </section>
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SFTP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SFTP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP" title="Link to this definition">¶</a></dt>
 <dd><p>Interface to an SFTP process</p>
+<p>STDOUT and STDERR of the <code class="docutils literal notranslate"><span class="pre">sftp</span></code> process are drained into internal
+buffers each time a command is sent or polled for. Otherwise
+<code class="docutils literal notranslate"><span class="pre">sftp</span></code>, which echoes each command to STDOUT, fills the pipe and
+stops responding after a few hundred commands.</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sftp</span> <span class="o">=</span> <span class="n">SFTP</span><span class="p">(</span><span class="n">host</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
@@ -160,7 +163,7 @@ running arbitrary code by writing the command to STDIN.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.cd_local">
-<span class="sig-name descname"><span class="pre">cd_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.cd_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">cd_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.cd_local" title="Link to this definition">¶</a></dt>
 <dd><p>Change working directory on local side</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -181,7 +184,7 @@ running arbitrary code by writing the command to STDIN.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.cd_remote">
-<span class="sig-name descname"><span class="pre">cd_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.cd_remote" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">cd_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.cd_remote" title="Link to this definition">¶</a></dt>
 <dd><p>Change working directory on remote side</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -202,13 +205,13 @@ running arbitrary code by writing the command to STDIN.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.encoding">
-<span class="sig-name descname"><span class="pre">encoding</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.encoding" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">encoding</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.encoding" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Text encoding for this instance</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.get">
-<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.get" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.get" title="Link to this definition">¶</a></dt>
 <dd><p>Transfer a file from remote host to local</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -232,7 +235,7 @@ running arbitrary code by writing the command to STDIN.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.getcwd_local">
-<span class="sig-name descname"><span class="pre">getcwd_local</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.getcwd_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getcwd_local</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.getcwd_local" title="Link to this definition">¶</a></dt>
 <dd><p>Get current working directory for local side</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -257,7 +260,7 @@ running arbitrary code by writing the command to STDIN.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.getcwd_remote">
-<span class="sig-name descname"><span class="pre">getcwd_remote</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.getcwd_remote" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getcwd_remote</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.getcwd_remote" title="Link to this definition">¶</a></dt>
 <dd><p>Get current working directory for remote side</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -282,27 +285,27 @@ running arbitrary code by writing the command to STDIN.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.host">
-<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.host" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.host" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Name of remote host for this instance</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.log">
-<span class="sig-name descname"><span class="pre">log</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.log" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">log</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.log" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] –
 Log messages</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.proc">
-<span class="sig-name descname"><span class="pre">proc</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.proc" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">proc</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.proc" title="Link to this definition">¶</a></dt>
 <dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code> –
 Subprocess used to interface <code class="docutils literal notranslate"><span class="pre">sftp</span></code> executable</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.put">
-<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.put" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.put" title="Link to this definition">¶</a></dt>
 <dd><p>Transfer a file from local host to remote</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -325,12 +328,12 @@ Subprocess used to interface <code class="docutils literal notranslate"><span cl
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.wait">
-<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.wait" title="Permalink to this definition">¶</a></dt>
-<dd><p>Wait for any current commands to exit</p>
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.read_stdout">
+<span class="sig-name descname"><span class="pre">read_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.read_stdout" title="Link to this definition">¶</a></dt>
+<dd><p>Read STDOUT of <code class="docutils literal notranslate"><span class="pre">sftp</span></code> that hasn’t been claimed yet</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sftp</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">stdout</span> <span class="o">=</span> <span class="n">sftp</span><span class="o">.</span><span class="n">read_stdout</span><span class="p">()</span>
 </pre></div>
 </div>
 </dd>
@@ -340,12 +343,81 @@ Subprocess used to interface <code class="docutils literal notranslate"><span cl
 </dd>
 </dl>
 </dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>stdout</em>: <code class="docutils literal notranslate"><span class="pre">None</span></code> | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>STDOUT buffer, if any</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdstr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.run" title="Link to this definition">¶</a></dt>
+<dd><p>Send a command to SFTP</p>
+<p>If the connection has dropped (after having worked previously)
+and there are no unconfirmed transfers, log back in, restore
+working directories, and then run.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sftp</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmdstr</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>sftp</em>: <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP" title="lfc._vendor.gitutils._vendor.shellutils.SFTP"><code class="xref py py-class docutils literal notranslate"><span class="pre">SFTP</span></code></a></dt><dd><p>SFTP file transfer instance</p>
+</dd>
+<dt><em>cmdstr</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Command to run</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0; drain pipes first</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.wait">
+<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.wait" title="Link to this definition">¶</a></dt>
+<dd><p>Wait for any current commands to exit</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">errmsg</span> <span class="o">=</span> <span class="n">sftp</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>sftp</em>: <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP" title="lfc._vendor.gitutils._vendor.shellutils.SFTP"><code class="xref py py-class docutils literal notranslate"><span class="pre">SFTP</span></code></a></dt><dd><p>SFTP file transfer instance</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>errmsg</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Any STDERR from commands since last <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.wait" title="lfc._vendor.gitutils._vendor.shellutils.SFTP.wait"><code class="xref py py-func docutils literal notranslate"><span class="pre">wait()</span></code></a></p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError" title="lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellutilsSSHError</span></code></a> if <code class="docutils literal notranslate"><span class="pre">sftp</span></code> exits</p>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2022-12-19 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><p>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v2.0; drain STDOUT; return STDERR</p></li>
+</ul>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SFTP.wait_stdout">
-<span class="sig-name descname"><span class="pre">wait_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.wait_stdout" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">wait_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP.wait_stdout" title="Link to this definition">¶</a></dt>
 <dd><p>Read current STDOUT, or wait until some appears</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -372,7 +444,7 @@ Subprocess used to interface <code class="docutils literal notranslate"><span cl
 
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SSH</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SSH</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH" title="Link to this definition">¶</a></dt>
 <dd><p>Class for persistent SSH subprocess</p>
 <p>This class opens <code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code> instance that logs into a
 remote host of your choosing and then waits for you to issue
@@ -411,7 +483,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.assert_isdir">
-<span class="sig-name descname"><span class="pre">assert_isdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.assert_isdir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">assert_isdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.assert_isdir" title="Link to this definition">¶</a></dt>
 <dd><p>Assert that a folder exists on remote host</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -440,7 +512,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.assert_isfile">
-<span class="sig-name descname"><span class="pre">assert_isfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.assert_isfile" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">assert_isfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.assert_isfile" title="Link to this definition">¶</a></dt>
 <dd><p>Assert that a file exists on remote host</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -469,7 +541,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.call">
-<span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdstr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.call" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdstr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.call" title="Link to this definition">¶</a></dt>
 <dd><p>Run a command and collect return code</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -501,7 +573,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.chdir">
-<span class="sig-name descname"><span class="pre">chdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.chdir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">chdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.chdir" title="Link to this definition">¶</a></dt>
 <dd><p>Change the current working directory on the remote host</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -525,8 +597,10 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.communicate">
-<span class="sig-name descname"><span class="pre">communicate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.communicate" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">communicate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.communicate" title="Link to this definition">¶</a></dt>
 <dd><p>Run a command and collect return code, STDOUT, and STDERR</p>
+<p>If the connection drops, log back in and try again (up to
+<em>N_RECONNECT</em> times).</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ierr</span><span class="p">,</span> <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span> <span class="o">=</span> <span class="n">ssh</span><span class="o">.</span><span class="n">communicate</span><span class="p">(</span><span class="n">cmd_str</span><span class="p">)</span>
@@ -554,6 +628,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 <dt class="field-even">Versions<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p>2022-12-19 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><p>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; reconnect if needed</p></li>
 </ul>
 </dd>
 </dl>
@@ -561,7 +636,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.echo">
-<span class="sig-name descname"><span class="pre">echo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.echo" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">echo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.echo" title="Link to this definition">¶</a></dt>
 <dd><p>Echo text to STDOUT on remote host</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -587,19 +662,19 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.encoding">
-<span class="sig-name descname"><span class="pre">encoding</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.encoding" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">encoding</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.encoding" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Encoding for this method</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.executable">
-<span class="sig-name descname"><span class="pre">executable</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.executable" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">executable</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.executable" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Executable for remote process</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.getcwd">
-<span class="sig-name descname"><span class="pre">getcwd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.getcwd" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getcwd</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.getcwd" title="Link to this definition">¶</a></dt>
 <dd><p>Get current working directory</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -629,7 +704,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.getmtime">
-<span class="sig-name descname"><span class="pre">getmtime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.getmtime" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getmtime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.getmtime" title="Link to this definition">¶</a></dt>
 <dd><p>Get modification time of remote file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -661,7 +736,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.getsize">
-<span class="sig-name descname"><span class="pre">getsize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.getsize" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getsize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.getsize" title="Link to this definition">¶</a></dt>
 <dd><p>Get size of remote file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -693,7 +768,7 @@ commands. It can also collect and return STDOUT and STDERR.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.host">
-<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.host" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.host" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <code class="docutils literal notranslate"><span class="pre">None</span></code> –
 Name of remote host for this process; if <code class="docutils literal notranslate"><span class="pre">None</span></code> then local
 process</p>
@@ -701,7 +776,7 @@ process</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.isdir">
-<span class="sig-name descname"><span class="pre">isdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.isdir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.isdir" title="Link to this definition">¶</a></dt>
 <dd><p>Test if remote folder <em>fdir</em> exists</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -733,7 +808,7 @@ process</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.isfile">
-<span class="sig-name descname"><span class="pre">isfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.isfile" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.isfile" title="Link to this definition">¶</a></dt>
 <dd><p>Test if remote file <em>fname</em> exists and is a file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -765,7 +840,7 @@ process</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.listdir">
-<span class="sig-name descname"><span class="pre">listdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.listdir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">listdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.listdir" title="Link to this definition">¶</a></dt>
 <dd><p>List contents of a folder</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -797,13 +872,13 @@ process</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.log">
-<span class="sig-name descname"><span class="pre">log</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.log" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">log</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.log" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] – Log messages</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.mkdir">
-<span class="sig-name descname"><span class="pre">mkdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.mkdir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">mkdir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.mkdir" title="Link to this definition">¶</a></dt>
 <dd><p>Create new folder</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -829,7 +904,7 @@ process</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.newfile">
-<span class="sig-name descname"><span class="pre">newfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.newfile" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">newfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.newfile" title="Link to this definition">¶</a></dt>
 <dd><p>Create an empty file w/ correct ACLs based on parent folder</p>
 <p>The purpose of this command is to create an empty file with the
 correct name but obeying the default ACLs of the parent folder.
@@ -862,14 +937,14 @@ already exists, this function deletes it.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.proc">
-<span class="sig-name descname"><span class="pre">proc</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.proc" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">proc</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.proc" title="Link to this definition">¶</a></dt>
 <dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code> –
 Subprocess interface for <code class="docutils literal notranslate"><span class="pre">ssh</span></code> for this instance</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.read_stdout">
-<span class="sig-name descname"><span class="pre">read_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.read_stdout" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">read_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.read_stdout" title="Link to this definition">¶</a></dt>
 <dd><p>Read remote process’s current STDOUT buffer</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -900,7 +975,7 @@ Subprocess interface for <code class="docutils literal notranslate"><span class=
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.remove">
-<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.remove" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.remove" title="Link to this definition">¶</a></dt>
 <dd><p>Remove a file or link</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -925,8 +1000,36 @@ Subprocess interface for <code class="docutils literal notranslate"><span class=
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdstr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.run" title="Link to this definition">¶</a></dt>
+<dd><p>Run a command on remote host</p>
+<p>If the connection has dropped (after having worked previously),
+log back in, restore working directory, and then run.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssh</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmdstr</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>ssh</em>: <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SSH" title="lfc._vendor.gitutils._vendor.shellutils.SSH"><code class="xref py py-class docutils literal notranslate"><span class="pre">SSH</span></code></a></dt><dd><p>Persistent SSH subprocess</p>
+</dd>
+<dt><em>cmdstr</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Command to run</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.touch">
-<span class="sig-name descname"><span class="pre">touch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.touch" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">touch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.touch" title="Link to this definition">¶</a></dt>
 <dd><p>Create empty file or update modification time</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -952,7 +1055,7 @@ Subprocess interface for <code class="docutils literal notranslate"><span class=
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.wait">
-<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.wait" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.wait" title="Link to this definition">¶</a></dt>
 <dd><p>Wait for any running commands to terminate</p>
 <p>The method for this is to echo a random string and wait for it
 to show up in STDOUT. The random string is then removed from the
@@ -995,7 +1098,7 @@ STDOUT text.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSH.wait_stdout">
-<span class="sig-name descname"><span class="pre">wait_stdout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.wait_stdout" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">wait_stdout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSH.wait_stdout" title="Link to this definition">¶</a></dt>
 <dd><p>Capture STDOUT, but wait for any running process to finish</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1031,12 +1134,12 @@ STDOUT text.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHBase">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SSHBase</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SSHBase</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase" title="Link to this definition">¶</a></dt>
 <dd><p>Base class for both <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SSH" title="lfc._vendor.gitutils._vendor.shellutils.SSH"><code class="xref py py-class docutils literal notranslate"><span class="pre">SSH</span></code></a> and <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP" title="lfc._vendor.gitutils._vendor.shellutils.SFTP"><code class="xref py py-class docutils literal notranslate"><span class="pre">SFTP</span></code></a></p>
 <p>This class does not have an <code class="xref py py-func docutils literal notranslate"><span class="pre">__init__()</span></code> method</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHBase.close">
-<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.close" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.close" title="Link to this definition">¶</a></dt>
 <dd><p>Close SSH process</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1053,6 +1156,7 @@ STDOUT text.</p>
 <dt class="field-odd">Versions<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p>2022-12-19 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><p>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; don’t reconnect to exit</p></li>
 </ul>
 </dd>
 </dl>
@@ -1060,7 +1164,7 @@ STDOUT text.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHBase.read_stderr">
-<span class="sig-name descname"><span class="pre">read_stderr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.read_stderr" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">read_stderr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.read_stderr" title="Link to this definition">¶</a></dt>
 <dd><p>Read remote process’s current STDERR buffer</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1091,7 +1195,7 @@ STDOUT text.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHBase.read_stdout">
-<span class="sig-name descname"><span class="pre">read_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.read_stdout" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">read_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.read_stdout" title="Link to this definition">¶</a></dt>
 <dd><p>Read remote process’s current STDOUT buffer</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1121,8 +1225,34 @@ STDOUT text.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHBase.reconnect">
+<span class="sig-name descname"><span class="pre">reconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.reconnect" title="Link to this definition">¶</a></dt>
+<dd><p>Kill current process (if any) and log in again</p>
+<p>The working directory (and for <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP" title="lfc._vendor.gitutils._vendor.shellutils.SFTP"><code class="xref py py-class docutils literal notranslate"><span class="pre">SFTP</span></code></a>, also the local
+working directory) is restored after logging back in.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ssh</span><span class="o">.</span><span class="n">reconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>ssh</em>: <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase" title="lfc._vendor.gitutils._vendor.shellutils.SSHBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">SSHBase</span></code></a></dt><dd><p>Persistent SSH subprocess</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHBase.run">
-<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdstr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.run" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdstr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHBase.run" title="Link to this definition">¶</a></dt>
 <dd><p>Run a command on remote host</p>
 <p>The command does not need to end with a newline (<code class="docutils literal notranslate"><span class="pre">\\n</span></code>).</p>
 <dl class="field-list">
@@ -1139,9 +1269,17 @@ STDOUT text.</p>
 </dd>
 </dl>
 </dd>
-<dt class="field-odd">Versions<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError" title="lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellutilsSSHError</span></code></a> if the process has exited</p>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p>2022-12-19 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><dl class="simple">
+<dt>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; raise ShellutilsSSHError</dt><dd><p>instead of BrokenPipeError</p>
+</dd>
+</dl>
+</li>
 </ul>
 </dd>
 </dl>
@@ -1151,7 +1289,7 @@ STDOUT text.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SSHPortal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'utf-8'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">SSHPortal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'utf-8'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal" title="Link to this definition">¶</a></dt>
 <dd><p>Combined SSH and SFTP interface</p>
 <p>This class works by logging into a remote host twice, once for a
 shell (SSH) and another for SFTP.</p>
@@ -1187,7 +1325,7 @@ shell (SSH) and another for SFTP.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.abspath_local">
-<span class="sig-name descname"><span class="pre">abspath_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.abspath_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">abspath_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.abspath_local" title="Link to this definition">¶</a></dt>
 <dd><p>Return absolute path to local file/folder</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1214,7 +1352,7 @@ shell (SSH) and another for SFTP.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.assert_isfile_local">
-<span class="sig-name descname"><span class="pre">assert_isfile_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.assert_isfile_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">assert_isfile_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.assert_isfile_local" title="Link to this definition">¶</a></dt>
 <dd><p>Assert that a file exists locally</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1239,7 +1377,7 @@ exist relative to <em>portal.cwd</em></p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.chdir_local">
-<span class="sig-name descname"><span class="pre">chdir_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.chdir_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">chdir_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.chdir_local" title="Link to this definition">¶</a></dt>
 <dd><p>Change the local working directory</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1266,7 +1404,7 @@ exist relative to <em>portal.cwd</em></p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.chdir_remote">
-<span class="sig-name descname"><span class="pre">chdir_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.chdir_remote" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">chdir_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.chdir_remote" title="Link to this definition">¶</a></dt>
 <dd><p>Change the remote working directory</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1292,7 +1430,7 @@ exist relative to <em>portal.cwd</em></p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.close">
-<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.close" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.close" title="Link to this definition">¶</a></dt>
 <dd><p>Close both SSH and SFTP shells, waiting for running commands</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1316,14 +1454,17 @@ exist relative to <em>portal.cwd</em></p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.cwd">
-<span class="sig-name descname"><span class="pre">cwd</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.cwd" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">cwd</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.cwd" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Initial local working directory</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.get">
-<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.get" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.get" title="Link to this definition">¶</a></dt>
 <dd><p>Transfer a file from remote to local host</p>
+<p>If either connection drops during the transfer, both are
+reopened and the transfer is retried (up to <em>N_RECONNECT</em>
+times).</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">portal</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fremote</span><span class="p">,</span> <span class="n">flocal</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
@@ -1341,19 +1482,43 @@ then <code class="docutils literal notranslate"><span class="pre">os.path.basena
 </dd>
 <dt><em>wait</em>: {<code class="docutils literal notranslate"><span class="pre">True</span></code>} | <code class="docutils literal notranslate"><span class="pre">False</span></code></dt><dd><p>Option to block (wait) until transfer completes</p>
 </dd>
-<dt><em>progress</em>: {<em>wait</em>} | <code class="docutils literal notranslate"><span class="pre">True</span></code> | <code class="docutils literal notranslate"><span class="pre">False</span></code></dt><dd><p>Option to display transfer progress percentage</p>
+<dt><em>progress</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <code class="docutils literal notranslate"><span class="pre">True</span></code> | <code class="docutils literal notranslate"><span class="pre">False</span></code></dt><dd><p>Option to display transfer progress percentage; default
+is to show progress if and only if STDOUT is a terminal</p>
 </dd>
 <dt><em>fprog</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>File name to show during transfer; default is <em>fremote</em>
 truncated to fit in current terminal width</p>
 </dd>
 </dl>
 </dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsTransferError" title="lfc._vendor.gitutils._vendor.shellutils.ShellutilsTransferError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellutilsTransferError</span></code></a> if the transfer finishes
+but the local file is not the right size</p></li>
+<li><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError" title="lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellutilsSSHError</span></code></a> if connection can’t be kept</p></li>
+</ul>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2023-01-03 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><dl class="simple">
+<dt>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; fix <em>progress</em> default to</dt><dd><p>honor TTY (was <em>wait</em>, which showed progress in log
+files and other non-terminal STDOUT)</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.2; reconnect on dropped</dt><dd><p>connection; detect completion and errors from SFTP</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.getsize_local">
-<span class="sig-name descname"><span class="pre">getsize_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.getsize_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getsize_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.getsize_local" title="Link to this definition">¶</a></dt>
 <dd><p>Get size of local file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1380,7 +1545,7 @@ truncated to fit in current terminal width</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.getsize_remote">
-<span class="sig-name descname"><span class="pre">getsize_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.getsize_remote" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">getsize_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.getsize_remote" title="Link to this definition">¶</a></dt>
 <dd><p>Get size of remote file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1407,7 +1572,7 @@ truncated to fit in current terminal width</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.isfile_local">
-<span class="sig-name descname"><span class="pre">isfile_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.isfile_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">isfile_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.isfile_local" title="Link to this definition">¶</a></dt>
 <dd><p>Check if local file exists</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1434,8 +1599,11 @@ truncated to fit in current terminal width</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.put">
-<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.put" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flocal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fremote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.put" title="Link to this definition">¶</a></dt>
 <dd><p>Transfer a file from local to remote host</p>
+<p>If either connection drops during the transfer, both are
+reopened and the transfer is retried (up to <em>N_RECONNECT</em>
+times).</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">portal</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">flocal</span><span class="p">,</span> <span class="n">fremote</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
@@ -1453,19 +1621,67 @@ then <code class="docutils literal notranslate"><span class="pre">os.path.basena
 </dd>
 <dt><em>wait</em>: {<code class="docutils literal notranslate"><span class="pre">True</span></code>} | <code class="docutils literal notranslate"><span class="pre">False</span></code></dt><dd><p>Option to block (wait) until transfer completes</p>
 </dd>
-<dt><em>progress</em>: {<em>wait</em>} | <code class="docutils literal notranslate"><span class="pre">True</span></code> | <code class="docutils literal notranslate"><span class="pre">False</span></code></dt><dd><p>Option to display transfer progress percentage</p>
+<dt><em>progress</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <code class="docutils literal notranslate"><span class="pre">True</span></code> | <code class="docutils literal notranslate"><span class="pre">False</span></code></dt><dd><p>Option to display transfer progress percentage; default
+is to show progress if and only if STDOUT is a terminal</p>
 </dd>
 <dt><em>fprog</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>File name to show during transfer; default is <em>flocal</em>
 truncated to fit in current terminal width</p>
 </dd>
 </dl>
 </dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsTransferError" title="lfc._vendor.gitutils._vendor.shellutils.ShellutilsTransferError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellutilsTransferError</span></code></a> if the transfer finishes
+but the remote file is not the right size</p></li>
+<li><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError" title="lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShellutilsSSHError</span></code></a> if connection can’t be kept</p></li>
+</ul>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2023-01-03 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><dl class="simple">
+<dt>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; fix <em>progress</em> default to</dt><dd><p>honor TTY (was <em>wait</em>, which showed progress in log
+files and other non-terminal STDOUT)</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.2; reconnect on dropped</dt><dd><p>connection; detect completion and errors from SFTP</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.reconnect">
+<span class="sig-name descname"><span class="pre">reconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.reconnect" title="Link to this definition">¶</a></dt>
+<dd><p>Log back in to both SSH and SFTP, restoring working dirs</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">portal</span><span class="o">.</span><span class="n">reconnect</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>portal</em>: <a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal" title="lfc._vendor.gitutils._vendor.shellutils.SSHPortal"><code class="xref py py-class docutils literal notranslate"><span class="pre">SSHPortal</span></code></a></dt><dd><p>Combined SSH and SFTP interface</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2026-12-18 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.remove_local">
-<span class="sig-name descname"><span class="pre">remove_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.remove_local" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">remove_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.remove_local" title="Link to this definition">¶</a></dt>
 <dd><p>Delete a local file, if it exists</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1486,13 +1702,13 @@ truncated to fit in current terminal width</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.sftp">
-<span class="sig-name descname"><span class="pre">sftp</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.sftp" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">sftp</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.sftp" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SFTP" title="lfc._vendor.gitutils._vendor.shellutils.SFTP"><code class="xref py py-class docutils literal notranslate"><span class="pre">SFTP</span></code></a> – File transfer interface for this instance</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.SSHPortal.ssh">
-<span class="sig-name descname"><span class="pre">ssh</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.ssh" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">ssh</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.SSHPortal.ssh" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="#lfc._vendor.gitutils._vendor.shellutils.SSH" title="lfc._vendor.gitutils._vendor.shellutils.SSH"><code class="xref py py-class docutils literal notranslate"><span class="pre">SSH</span></code></a> – Remote shell interface for this instance</p>
 </dd></dl>
 
@@ -1500,7 +1716,7 @@ truncated to fit in current terminal width</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.Shell">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">Shell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">Shell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell" title="Link to this definition">¶</a></dt>
 <dd><p>Class for persistent local subprocess</p>
 <p>This class opens <code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code> instance that starts a
 shell process (usually BASH) on your local host and then waits for
@@ -1540,19 +1756,19 @@ STDERR.</p>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.Shell.encoding">
-<span class="sig-name descname"><span class="pre">encoding</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.encoding" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">encoding</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.encoding" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Encoding for this method</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.Shell.executable">
-<span class="sig-name descname"><span class="pre">executable</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.executable" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">executable</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.executable" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Executable for remote process</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.Shell.host">
-<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.host" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">host</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.host" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <code class="docutils literal notranslate"><span class="pre">None</span></code> –
 Name of remote host for this process; if <code class="docutils literal notranslate"><span class="pre">None</span></code> then local
 process</p>
@@ -1560,13 +1776,13 @@ process</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.Shell.log">
-<span class="sig-name descname"><span class="pre">log</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.log" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">log</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.log" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] – Log messages</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.Shell.proc">
-<span class="sig-name descname"><span class="pre">proc</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.proc" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">proc</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.Shell.proc" title="Link to this definition">¶</a></dt>
 <dd><p><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code> –
 Subprocess interface for <code class="docutils literal notranslate"><span class="pre">ssh</span></code> for this instance</p>
 </dd></dl>
@@ -1575,36 +1791,48 @@ Subprocess interface for <code class="docutils literal notranslate"><span class=
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.ShellutilsError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsError" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.ShellutilsFileExistsError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsFileExistsError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsFileExistsError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsFileExistsError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsFileExistsError" title="Link to this definition">¶</a></dt>
 <dd><p>Error class for already existing file</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.ShellutilsFileNotFoundError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsFileNotFoundError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsFileNotFoundError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsFileNotFoundError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsFileNotFoundError" title="Link to this definition">¶</a></dt>
 <dd><p>Error class for file/folder not found</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.ShellutilsFilenameError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsFilenameError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsFilenameError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsFilenameError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsFilenameError" title="Link to this definition">¶</a></dt>
 <dd><p>Error class for invalid file names</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.ShellutilsIsADirectoryError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsIsADirectoryError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsIsADirectoryError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsIsADirectoryError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsIsADirectoryError" title="Link to this definition">¶</a></dt>
 <dd><p>Error class for attempting to access folder as if a file</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsSSHError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsSSHError" title="Link to this definition">¶</a></dt>
+<dd><p>Error class for a dead or failed SSH/SFTP subprocess</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.ShellutilsTransferError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">ShellutilsTransferError</span></span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.ShellutilsTransferError" title="Link to this definition">¶</a></dt>
+<dd><p>Error class for SFTP transfer that finished w/o expected result</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils._call">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils._call" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils._call" title="Link to this definition">¶</a></dt>
 <dd><p>Generic system interface</p>
 <p>This command can either capture STDOUT [and/or STDERR], print it
 to the terminal, or pipe it to a file.  It more or less
@@ -1662,7 +1890,7 @@ encapsulates the capabilities of</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.call">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call" title="Link to this definition">¶</a></dt>
 <dd><p>Run a system command and ignore STDOUT and STDERR</p>
 <p>Setting <em>stdout</em> and/or <em>stderr</em> to <em>PIPE</em> will suppress them.
 Setting them to <code class="docutils literal notranslate"><span class="pre">None</span></code> (the default) will cause them to display
@@ -1708,7 +1936,7 @@ normally and not be captured.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.call_o">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call_o</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call_o" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call_o</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call_o" title="Link to this definition">¶</a></dt>
 <dd><p>Run a system command and capture STDOUT</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1755,7 +1983,7 @@ normally and not be captured.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.call_oe">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call_oe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call_oe" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call_oe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call_oe" title="Link to this definition">¶</a></dt>
 <dd><p>Run a system command and capture STDOUT</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1802,7 +2030,7 @@ normally and not be captured.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.call_q">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call_q</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call_q" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">call_q</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.call_q" title="Link to this definition">¶</a></dt>
 <dd><p>Run a system command, suppressing STDOUT and STDERR</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1845,7 +2073,7 @@ normally and not be captured.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.check_o">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">check_o</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.check_o" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">check_o</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.check_o" title="Link to this definition">¶</a></dt>
 <dd><p>Run a system command and capture STDOUT</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1890,7 +2118,7 @@ normally and not be captured.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.identify_host">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">identify_host</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.identify_host" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">identify_host</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.identify_host" title="Link to this definition">¶</a></dt>
 <dd><p>Identify possible remote host/local path breakdown</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1923,7 +2151,7 @@ normally and not be captured.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.validate_absfilename">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_absfilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_absfilename" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_absfilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_absfilename" title="Link to this definition">¶</a></dt>
 <dd><p>Check if a file name is valid, allowing for folder names</p>
 <p>This version only disallows punctuation characters that cause
 problems on at least one common file system. Single quotes and
@@ -1956,7 +2184,7 @@ systems.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.validate_dirname">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_dirname</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_dirname" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_dirname</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fdir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'/'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_dirname" title="Link to this definition">¶</a></dt>
 <dd><p>Check if a folder name is valid</p>
 <p>This version only disallows punctuation characters that cause
 problems on at least one common file system. Single quotes and
@@ -1987,7 +2215,7 @@ systems.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.validate_filename">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_filename" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_filename" title="Link to this definition">¶</a></dt>
 <dd><p>Check if a file name is valid</p>
 <p>This version only disallows punctuation characters that cause
 problems on at least one common file system. Single quotes and
@@ -2017,7 +2245,7 @@ systems.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.gitutils._vendor.shellutils.validate_globname">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_globname</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_globname" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.gitutils._vendor.shellutils.</span></span><span class="sig-name descname"><span class="pre">validate_globname</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.gitutils._vendor.shellutils.validate_globname" title="Link to this definition">¶</a></dt>
 <dd><p>Check if a glob pattern is valid</p>
 <p>This version only disallows punctuation characters that cause
 problems on at least one common file system. Single quotes and
@@ -2051,10 +2279,10 @@ systems.</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/NASA_logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/NASA_logo.png" alt="Logo of lfc"/>
             </a></p>
   <div>
     <h4>Previous topic</h4>
@@ -2073,7 +2301,7 @@ systems.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -2081,13 +2309,13 @@ systems.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">

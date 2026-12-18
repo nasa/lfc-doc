@@ -1,27 +1,26 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>lfcerror: Errors for lfc modules &#8212; lfc: a git extension for large files</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/sphinx_highlight.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <script src="../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <link rel="icon" href="../_static/NASA_logo_icon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="argread: Parse command-line arguments and options" href="argread/index.html" />
-    <link rel="prev" title="lfcclone: Command-line interface for lfc-clone" href="lfcclone.html" /> 
+    <link rel="prev" title="lfcrepo: Interface to git repos with large-file control" href="lfcrepo.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -34,7 +33,7 @@
           <a href="argread/index.html" title="argread: Parse command-line arguments and options"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="lfcclone.html" title="lfcclone: Command-line interface for lfc-clone"
+          <a href="lfcrepo.html" title="lfcrepo: Interface to git repos with large-file control"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="lfc.html" accesskey="U"><code class="docutils literal notranslate"><span class="pre">lfc</span></code>: A git extension to track large files</a> &#187;</li>
@@ -47,8 +46,8 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <span class="target" id="module-lfc.lfcerror"></span><section id="lfcerror-errors-for-lfc-modules">
-<h1><code class="docutils literal notranslate"><span class="pre">lfcerror</span></code>: Errors for <a class="reference internal" href="lfc.html#module-lfc" title="lfc"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lfc</span></code></a> modules<a class="headerlink" href="#lfcerror-errors-for-lfc-modules" title="Permalink to this heading">¶</a></h1>
+  <section id="lfcerror-errors-for-lfc-modules">
+<span id="module-lfc.lfcerror"></span><h1><code class="docutils literal notranslate"><span class="pre">lfcerror</span></code>: Errors for <a class="reference internal" href="lfc.html#module-lfc" title="lfc"><code class="xref py py-mod docutils literal notranslate"><span class="pre">lfc</span></code></a> modules<a class="headerlink" href="#lfcerror-errors-for-lfc-modules" title="Link to this heading">¶</a></h1>
 <p>This module provides a collection of error types relevant to the
 <code class="xref py py-mod docutils literal notranslate"><span class="pre">gitutils</span></code> package. They are essentially the same as standard error
 types such as <code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TypeError</span></code>, etc. but with an
@@ -57,7 +56,7 @@ specifically raised by this package</p>
 </section>
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc.lfcerror.LFCCheckoutError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc.lfcerror.</span></span><span class="sig-name descname"><span class="pre">LFCCheckoutError</span></span><a class="headerlink" href="#lfc.lfcerror.LFCCheckoutError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc.lfcerror.</span></span><span class="sig-name descname"><span class="pre">LFCCheckoutError</span></span><a class="headerlink" href="#lfc.lfcerror.LFCCheckoutError" title="Link to this definition">¶</a></dt>
 <dd><p>Error class for lfc-checkout commands</p>
 <p>Usually raised if an <code class="docutils literal notranslate"><span class="pre">lfc</span> <span class="pre">checkout</span></code> would delete an actual large
 file that is not in the cache</p>
@@ -65,13 +64,13 @@ file that is not in the cache</p>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc.lfcerror.LFCCloneError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc.lfcerror.</span></span><span class="sig-name descname"><span class="pre">LFCCloneError</span></span><a class="headerlink" href="#lfc.lfcerror.LFCCloneError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc.lfcerror.</span></span><span class="sig-name descname"><span class="pre">LFCCloneError</span></span><a class="headerlink" href="#lfc.lfcerror.LFCCloneError" title="Link to this definition">¶</a></dt>
 <dd><p>Error class for lfc-clone commands</p>
 </dd></dl>
 
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc.lfcerror.LFCValueError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc.lfcerror.</span></span><span class="sig-name descname"><span class="pre">LFCValueError</span></span><a class="headerlink" href="#lfc.lfcerror.LFCValueError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc.lfcerror.</span></span><span class="sig-name descname"><span class="pre">LFCValueError</span></span><a class="headerlink" href="#lfc.lfcerror.LFCValueError" title="Link to this definition">¶</a></dt>
 <dd><p>Error class for wrong values in LFC</p>
 </dd></dl>
 
@@ -81,15 +80,15 @@ file that is not in the cache</p>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/NASA_logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/NASA_logo.png" alt="Logo of lfc"/>
             </a></p>
   <div>
     <h4>Previous topic</h4>
-    <p class="topless"><a href="lfcclone.html"
-                          title="previous chapter"><code class="docutils literal notranslate"><span class="pre">lfcclone</span></code>: Command-line interface for <code class="docutils literal notranslate"><span class="pre">lfc-clone</span></code></a></p>
+    <p class="topless"><a href="lfcrepo.html"
+                          title="previous chapter"><code class="docutils literal notranslate"><span class="pre">lfcrepo</span></code>: Interface to git repos with large-file control</a></p>
   </div>
   <div>
     <h4>Next topic</h4>
@@ -103,7 +102,7 @@ file that is not in the cache</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -111,13 +110,13 @@ file that is not in the cache</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -130,7 +129,7 @@ file that is not in the cache</p>
           <a href="argread/index.html" title="argread: Parse command-line arguments and options"
              >next</a> |</li>
         <li class="right" >
-          <a href="lfcclone.html" title="lfcclone: Command-line interface for lfc-clone"
+          <a href="lfcrepo.html" title="lfcrepo: Interface to git repos with large-file control"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">lfc</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="lfc.html" ><code class="docutils literal notranslate"><span class="pre">lfc</span></code>: A git extension to track large files</a> &#187;</li>

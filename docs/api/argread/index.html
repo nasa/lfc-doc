@@ -1,27 +1,26 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>argread: Parse command-line arguments and options &#8212; lfc: a git extension for large files</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/sphinx_highlight.js"></script>
-    <script src="../../_static/clipboard.min.js"></script>
-    <script src="../../_static/copybutton.js"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <script src="../../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=6dbb43f8"></script>
     <link rel="icon" href="../../_static/NASA_logo_icon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="argread.clitext: Process help messages for console output" href="clitext.html" />
     <link rel="prev" title="lfcerror: Errors for lfc modules" href="../lfcerror.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -46,8 +45,8 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <span class="target" id="module-lfc._vendor.argread"></span><section id="argread-parse-command-line-arguments-and-options">
-<h1><code class="docutils literal notranslate"><span class="pre">argread</span></code>: Parse command-line arguments and options<a class="headerlink" href="#argread-parse-command-line-arguments-and-options" title="Permalink to this heading">¶</a></h1>
+  <section id="argread-parse-command-line-arguments-and-options">
+<span id="module-lfc._vendor.argread"></span><h1><code class="docutils literal notranslate"><span class="pre">argread</span></code>: Parse command-line arguments and options<a class="headerlink" href="#argread-parse-command-line-arguments-and-options" title="Link to this heading">¶</a></h1>
 <p>This class provides the <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a> class, instances of
 which can be used to customize available command-line options for a
 given interface.</p>
@@ -83,7 +82,7 @@ like <code class="docutils literal notranslate"><span class="pre">tar</span></co
 inputs with minimal effort, but it is also possible to declare richer
 and more specific interfaces by subclassing <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a>.</p>
 <p>For example</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyParser</span><span class="p">(</span><span class="n">ArgReader</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyParser</span><span class="p">(</span><span class="n">ArgReader</span><span class="p">):</span>
     <span class="n">_optlist_noval</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s2">&quot;default&quot;</span><span class="p">,</span>
         <span class="s2">&quot;verbose&quot;</span><span class="p">,</span>
@@ -118,16 +117,15 @@ something you want to work with, like</p>
 </div>
 <p>you can convert this <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> <code class="docutils literal notranslate"><span class="pre">&quot;3&quot;</span></code> to an <a class="reference internal" href="../python.html#int" title="int"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> with the
 following subclass</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyConverter</span><span class="p">(</span><span class="n">ArgReader</span><span class="p">):</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyConverter</span><span class="p">(</span><span class="n">ArgReader</span><span class="p">):</span>
     <span class="n">_optconverters</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">&quot;i&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">}</span>
 </pre></div>
 </div>
-</section>
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">ArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">ArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader" title="Link to this definition">¶</a></dt>
 <dd><p>Class to parse command-line interface arguments</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -144,6 +142,8 @@ following subclass</p>
 <dt class="field-odd">Attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><a class="reference internal" href="#lfc._vendor.argread.ArgReader.argv" title="lfc._vendor.argread.ArgReader.argv"><code class="xref py py-attr docutils literal notranslate"><span class="pre">argv</span></code></a></p></li>
+<li><p><a class="reference internal" href="#lfc._vendor.argread.ArgReader.argvals" title="lfc._vendor.argread.ArgReader.argvals"><code class="xref py py-attr docutils literal notranslate"><span class="pre">argvals</span></code></a></p></li>
+<li><p><a class="reference internal" href="#lfc._vendor.argread.ArgReader.cmdname" title="lfc._vendor.argread.ArgReader.cmdname"><code class="xref py py-attr docutils literal notranslate"><span class="pre">cmdname</span></code></a></p></li>
 <li><p><a class="reference internal" href="#lfc._vendor.argread.ArgReader.prog" title="lfc._vendor.argread.ArgReader.prog"><code class="xref py py-attr docutils literal notranslate"><span class="pre">prog</span></code></a></p></li>
 <li><p><a class="reference internal" href="#lfc._vendor.argread.ArgReader.kwargs_sequence" title="lfc._vendor.argread.ArgReader.kwargs_sequence"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kwargs_sequence</span></code></a></p></li>
 <li><p><a class="reference internal" href="#lfc._vendor.argread.ArgReader.kwargs_replaced" title="lfc._vendor.argread.ArgReader.kwargs_replaced"><code class="xref py py-attr docutils literal notranslate"><span class="pre">kwargs_replaced</span></code></a></p></li>
@@ -161,41 +161,257 @@ following subclass</p>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader._optlist_noval">
-<span class="sig-name descname"><span class="pre">_optlist_noval</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></em><a class="headerlink" href="#lfc._vendor.argread.ArgReader._optlist_noval" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">_optlist_noval</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader._optlist_noval" title="Link to this definition">¶</a></dt>
 <dd><p>List of options that cannot take a value:
 (<a class="reference internal" href="../python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> | <a class="reference internal" href="../python.html#set" title="set"><code class="xref py py-class docutils literal notranslate"><span class="pre">set</span></code></a>)[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader._restrict">
-<span class="sig-name descname"><span class="pre">_restrict</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#lfc._vendor.argread.ArgReader._restrict" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">_restrict</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader._restrict" title="Link to this definition">¶</a></dt>
 <dd><p>Option to enforce <code class="docutils literal notranslate"><span class="pre">_optlist</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.apply_cmdmap">
+<span class="sig-name descname"><span class="pre">apply_cmdmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.apply_cmdmap" title="Link to this definition">¶</a></dt>
+<dd><p>Apply aliases for sub-command name</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fullcmdname</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">apply_cmdmap</span><span class="p">(</span><span class="n">cmdname</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+<dt><em>cmdname</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of sub-command as supplied by user</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>fullcmdname</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Standardized name of <em>cmdname</em>, usually just <em>cmdname</em></p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2024-11-11 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.argv">
-<span class="sig-name descname"><span class="pre">argv</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.argv" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">argv</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.argv" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] –
 List of raw CLI commands parsed</p>
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.argvals">
+<span class="sig-name descname"><span class="pre">argvals</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.argvals" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> – Current values of non-keyword arguments</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.cmdname">
+<span class="sig-name descname"><span class="pre">cmdname</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.cmdname" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Name of subcommand to use, if any</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.decide_cmdname">
+<span class="sig-name descname"><span class="pre">decide_cmdname</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../python.html#list" title="list"><span class="pre">list</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">SubCmdTuple</span></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.decide_cmdname" title="Link to this definition">¶</a></dt>
+<dd><p>Identify sub-command if appropriate</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cmdname</span><span class="p">,</span> <span class="n">subargv</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">decide_cmdname</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+<dt><em>argv</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Raw command-line args to parse {<code class="docutils literal notranslate"><span class="pre">sys.argv</span></code>}</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>cmdname</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>(Standardized) name of sub-command as supplied by user</p>
+</dd>
+<dt><em>subargv</em>: <a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Command-line arguments for sub-command to parse</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2024-11-11 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.equal_sign_key">
-<span class="sig-name descname"><span class="pre">equal_sign_key</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#lfc._vendor.argread.ArgReader.equal_sign_key" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">equal_sign_key</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.equal_sign_key" title="Link to this definition">¶</a></dt>
 <dd><p>Option to allow equal-sign options, e.g.
 <code class="docutils literal notranslate"><span class="pre">key=val</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;key&quot;:</span> <span class="pre">&quot;val&quot;}</span></code></p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.exc_cls">
-<span class="sig-name descname"><span class="pre">exc_cls</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.exc_cls" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">exc_cls</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.exc_cls" title="Link to this definition">¶</a></dt>
 <dd><p>Base exception class: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 <p>alias of <a class="reference internal" href="#lfc._vendor.argread.ArgReadError" title="lfc._vendor.argread.ArgReadError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReadError</span></code></a></p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.fullparse">
+<span class="sig-name descname"><span class="pre">fullparse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../python.html#list" title="list"><span class="pre">list</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">SubParserTuple</span></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.fullparse" title="Link to this definition">¶</a></dt>
+<dd><p>Identify sub-command and use appropriate parser</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cmdname</span><span class="p">,</span> <span class="n">subparser</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">fullparse</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+<dt><em>argv</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Optional arguments to parse, else <code class="docutils literal notranslate"><span class="pre">sys.argv</span></code></p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>cmdname</em>: <code class="docutils literal notranslate"><span class="pre">None</span></code> | <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of command, if identified or inferred</p>
+</dd>
+<dt><em>subparser</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReadder</span></code></dt><dd><p>Parser for <em>cmdname</em> applied to remaining CLI args</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2024-11-11 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.genr8_help">
+<span class="sig-name descname"><span class="pre">genr8_help</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.genr8_help" title="Link to this definition">¶</a></dt>
+<dd><p>Generate automatic help message to use w/ <code class="docutils literal notranslate"><span class="pre">-h</span></code></p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">msg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">genr8_optshelp</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>msg</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Help message</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.genr8_opthelp">
+<span class="sig-name descname"><span class="pre">genr8_opthelp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.genr8_opthelp" title="Link to this definition">¶</a></dt>
+<dd><p>Generate a help message for a particular option</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">msg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">genr8_opthelp</span><span class="p">(</span><span class="n">opt</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+<dt><em>opt</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of option</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>msg</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Help message for option <em>opt</em></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.genr8_optshelp">
+<span class="sig-name descname"><span class="pre">genr8_optshelp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.genr8_optshelp" title="Link to this definition">¶</a></dt>
+<dd><p>Generate help message for all the options in _optlist</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">msg</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">genr8_optshelp</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>msg</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Help message for all options</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.get_aliases">
+<span class="sig-name descname"><span class="pre">get_aliases</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.get_aliases" title="Link to this definition">¶</a></dt>
+<dd><p>Get list of aliases for a particular option</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">names</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">get_aliases</span><span class="p">(</span><span class="n">opt</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+<dt><em>opt</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of option</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>names</em>: <a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>List of aliases, including <em>opt</em>; primary name first</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.get_args">
-<span class="sig-name descname"><span class="pre">get_args</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.get_args" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_args</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ArgTuple</span></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.get_args" title="Link to this definition">¶</a></dt>
 <dd><p>Get full list of args and options from parsed inputs</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -219,44 +435,77 @@ List of raw CLI commands parsed</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.infer_cmdname">
+<span class="sig-name descname"><span class="pre">infer_cmdname</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../python.html#str" title="str"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.infer_cmdname" title="Link to this definition">¶</a></dt>
+<dd><p>Infer sub-command if not determined by first argument</p>
+<p>This command is usually overwritten in subclasses for special
+command-line interfaces where the primary task is inferred from
+options. This version always returns <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cmdname</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">infer_cmdname</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>cmdname</em>: <a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of sub-command</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2024-11-11 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.kwargs_double_dash">
-<span class="sig-name descname"><span class="pre">kwargs_double_dash</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_double_dash" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">kwargs_double_dash</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_double_dash" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] –
 List of options that were entered with a double dash</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.kwargs_equal_sign">
-<span class="sig-name descname"><span class="pre">kwargs_equal_sign</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_equal_sign" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">kwargs_equal_sign</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_equal_sign" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] –
 List of options that were entered using <code class="docutils literal notranslate"><span class="pre">key=val</span></code> syntax</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.kwargs_replaced">
-<span class="sig-name descname"><span class="pre">kwargs_replaced</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_replaced" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">kwargs_replaced</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_replaced" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] –
 List of options that have duplicates</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.kwargs_sequence">
-<span class="sig-name descname"><span class="pre">kwargs_sequence</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_sequence" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">kwargs_sequence</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_sequence" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] –
 List of options in original order</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.kwargs_single_dash">
-<span class="sig-name descname"><span class="pre">kwargs_single_dash</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_single_dash" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">kwargs_single_dash</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.kwargs_single_dash" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] –
 List of options that were entered with a single dash</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.param_sequence">
-<span class="sig-name descname"><span class="pre">param_sequence</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.param_sequence" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">param_sequence</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.param_sequence" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference internal" href="../python.html#object" title="object"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a>] –
 List of option name and value as parsed (includes duplicates
 in their original order)</p>
@@ -264,7 +513,7 @@ in their original order)</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.parse">
-<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.parse" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../python.html#list" title="list"><span class="pre">list</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ArgTuple</span></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.parse" title="Link to this definition">¶</a></dt>
 <dd><p>Parse CLI args</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -300,13 +549,45 @@ in their original order)</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.prog">
-<span class="sig-name descname"><span class="pre">prog</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.prog" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">prog</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.prog" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Name of program read from <code class="docutils literal notranslate"><span class="pre">argv[0]</span></code></p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.reconstruct">
+<span class="sig-name descname"><span class="pre">reconstruct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../python.html#list" title="list"><span class="pre">list</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.reconstruct" title="Link to this definition">¶</a></dt>
+<dd><p>Recreate a command from parsed information</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cmdlist</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">reconstruct</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>parser</em>: <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a></dt><dd><p>Command-line argument parser</p>
+</dd>
+<dt><em>params</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>]</dt><dd><p>Optional list of parameters (default from <em>parser</em>)</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>cmdlist</em>: <a class="reference internal" href="../python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="../python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Reconstruction of originally parsed command</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2024-11-11 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.save_arg">
-<span class="sig-name descname"><span class="pre">save_arg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_arg" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">save_arg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_arg" title="Link to this definition">¶</a></dt>
 <dd><p>Save a positional argument</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -332,7 +613,7 @@ in their original order)</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.save_double_dash">
-<span class="sig-name descname"><span class="pre">save_double_dash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_double_dash" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">save_double_dash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_double_dash" title="Link to this definition">¶</a></dt>
 <dd><p>Save a double-dash keyword and value</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -360,7 +641,7 @@ in their original order)</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.save_equal_key">
-<span class="sig-name descname"><span class="pre">save_equal_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_equal_key" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">save_equal_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_equal_key" title="Link to this definition">¶</a></dt>
 <dd><p>Save an equal-sign key/value pair, like <code class="docutils literal notranslate"><span class="pre">&quot;mach=0.9&quot;</span></code></p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -388,7 +669,7 @@ in their original order)</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.save_single_dash">
-<span class="sig-name descname"><span class="pre">save_single_dash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_single_dash" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">save_single_dash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.save_single_dash" title="Link to this definition">¶</a></dt>
 <dd><p>Save a single-dash keyword and value</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -416,7 +697,7 @@ in their original order)</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.single_dash_lastkey">
-<span class="sig-name descname"><span class="pre">single_dash_lastkey</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#lfc._vendor.argread.ArgReader.single_dash_lastkey" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">single_dash_lastkey</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.single_dash_lastkey" title="Link to this definition">¶</a></dt>
 <dd><p>Option to interpret multi-char words with a single dash
 the way POSIX command <code class="docutils literal notranslate"><span class="pre">tar</span></code> does, e.g.
 <code class="docutils literal notranslate"><span class="pre">-cvf</span> <span class="pre">val</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;c&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;v&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;f&quot;:</span> <span class="pre">&quot;val&quot;}</span></code></p>
@@ -424,7 +705,7 @@ the way POSIX command <code class="docutils literal notranslate"><span class="pr
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReader.single_dash_split">
-<span class="sig-name descname"><span class="pre">single_dash_split</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#lfc._vendor.argread.ArgReader.single_dash_split" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">single_dash_split</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReader.single_dash_split" title="Link to this definition">¶</a></dt>
 <dd><p>Option to interpret multi-char words with a single dash
 as single-letter boolean options, e.g.
 <code class="docutils literal notranslate"><span class="pre">-lh</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;l&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;h&quot;:</span> <span class="pre">True}</span></code></p>
@@ -432,15 +713,16 @@ as single-letter boolean options, e.g.
 
 </dd></dl>
 
+</section>
 <dl class="py exception">
 <dt class="sig sig-object py" id="lfc._vendor.argread.ArgReadError">
-<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">ArgReadError</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReadError" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">ArgReadError</span></span><a class="headerlink" href="#lfc._vendor.argread.ArgReadError" title="Link to this definition">¶</a></dt>
 <dd><p>Base error class for this package</p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.argread.FlagsArgReader">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">FlagsArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.FlagsArgReader" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">FlagsArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.FlagsArgReader" title="Link to this definition">¶</a></dt>
 <dd><p>Subclass of <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a> for <a class="reference internal" href="#lfc._vendor.argread.readflags" title="lfc._vendor.argread.readflags"><code class="xref py py-func docutils literal notranslate"><span class="pre">readflags()</span></code></a></p>
 <p>The class attribute <code class="docutils literal notranslate"><span class="pre">FlagsArgRead.single_dash_split</span></code> is set to
 <code class="docutils literal notranslate"><span class="pre">True</span></code> so that <code class="docutils literal notranslate"><span class="pre">-opt</span> <span class="pre">val</span></code> is interpreted as</p>
@@ -450,7 +732,7 @@ as single-letter boolean options, e.g.
 <p>and <code class="docutils literal notranslate"><span class="pre">&quot;val&quot;</span></code> becomes an argument.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.FlagsArgReader.single_dash_split">
-<span class="sig-name descname"><span class="pre">single_dash_split</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#lfc._vendor.argread.FlagsArgReader.single_dash_split" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">single_dash_split</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#lfc._vendor.argread.FlagsArgReader.single_dash_split" title="Link to this definition">¶</a></dt>
 <dd><p>Option to interpret multi-char words with a single dash
 as single-letter boolean options, e.g.
 <code class="docutils literal notranslate"><span class="pre">-lh</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;l&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;h&quot;:</span> <span class="pre">True}</span></code></p>
@@ -460,7 +742,7 @@ as single-letter boolean options, e.g.
 
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.argread.KeysArgReader">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">KeysArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.KeysArgReader" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">KeysArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.KeysArgReader" title="Link to this definition">¶</a></dt>
 <dd><p>Subclass of <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a> for <a class="reference internal" href="#lfc._vendor.argread.readkeys" title="lfc._vendor.argread.readkeys"><code class="xref py py-func docutils literal notranslate"><span class="pre">readkeys()</span></code></a></p>
 <p>The class attribute <code class="docutils literal notranslate"><span class="pre">KeysArgRead.single_dash_split</span></code> is set to
 <code class="docutils literal notranslate"><span class="pre">False</span></code> so that <code class="docutils literal notranslate"><span class="pre">-opt</span> <span class="pre">val</span></code> is interpreted as</p>
@@ -469,7 +751,7 @@ as single-letter boolean options, e.g.
 </div>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.KeysArgReader.single_dash_split">
-<span class="sig-name descname"><span class="pre">single_dash_split</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#lfc._vendor.argread.KeysArgReader.single_dash_split" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">single_dash_split</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#lfc._vendor.argread.KeysArgReader.single_dash_split" title="Link to this definition">¶</a></dt>
 <dd><p>Option to interpret multi-char words with a single dash
 as single-letter boolean options, e.g.
 <code class="docutils literal notranslate"><span class="pre">-lh</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;l&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;h&quot;:</span> <span class="pre">True}</span></code></p>
@@ -479,7 +761,7 @@ as single-letter boolean options, e.g.
 
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc._vendor.argread.TarFlagsArgReader">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">TarFlagsArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.TarFlagsArgReader" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">TarFlagsArgReader</span></span><a class="headerlink" href="#lfc._vendor.argread.TarFlagsArgReader" title="Link to this definition">¶</a></dt>
 <dd><p>Subclass of <a class="reference internal" href="#lfc._vendor.argread.ArgReader" title="lfc._vendor.argread.ArgReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgReader</span></code></a> for <a class="reference internal" href="#lfc._vendor.argread.readflags" title="lfc._vendor.argread.readflags"><code class="xref py py-func docutils literal notranslate"><span class="pre">readflags()</span></code></a></p>
 <p>The class attributes are</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">TarArgRead</span><span class="o">.</span><span class="n">single_dash_split</span> <span class="o">=</span> <span class="kc">True</span>
@@ -492,7 +774,7 @@ as single-letter boolean options, e.g.
 </div>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.TarFlagsArgReader.single_dash_lastkey">
-<span class="sig-name descname"><span class="pre">single_dash_lastkey</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#lfc._vendor.argread.TarFlagsArgReader.single_dash_lastkey" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">single_dash_lastkey</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#lfc._vendor.argread.TarFlagsArgReader.single_dash_lastkey" title="Link to this definition">¶</a></dt>
 <dd><p>Option to interpret multi-char words with a single dash
 the way POSIX command <code class="docutils literal notranslate"><span class="pre">tar</span></code> does, e.g.
 <code class="docutils literal notranslate"><span class="pre">-cvf</span> <span class="pre">val</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;c&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;v&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;f&quot;:</span> <span class="pre">&quot;val&quot;}</span></code></p>
@@ -500,7 +782,7 @@ the way POSIX command <code class="docutils literal notranslate"><span class="pr
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc._vendor.argread.TarFlagsArgReader.single_dash_split">
-<span class="sig-name descname"><span class="pre">single_dash_split</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#lfc._vendor.argread.TarFlagsArgReader.single_dash_split" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">single_dash_split</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#lfc._vendor.argread.TarFlagsArgReader.single_dash_split" title="Link to this definition">¶</a></dt>
 <dd><p>Option to interpret multi-char words with a single dash
 as single-letter boolean options, e.g.
 <code class="docutils literal notranslate"><span class="pre">-lh</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;l&quot;:</span> <span class="pre">True,</span> <span class="pre">&quot;h&quot;:</span> <span class="pre">True}</span></code></p>
@@ -510,7 +792,7 @@ as single-letter boolean options, e.g.
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.argread.readflags">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">readflags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.readflags" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">readflags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.readflags" title="Link to this definition">¶</a></dt>
 <dd><p>Parse args where <code class="docutils literal notranslate"><span class="pre">-cj</span></code> becomes <code class="docutils literal notranslate"><span class="pre">c=True,</span> <span class="pre">j=True</span></code></p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -542,7 +824,7 @@ as single-letter boolean options, e.g.
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.argread.readflagstar">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">readflagstar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.readflagstar" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">readflagstar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.readflagstar" title="Link to this definition">¶</a></dt>
 <dd><p>Parse args where <code class="docutils literal notranslate"><span class="pre">-cf</span> <span class="pre">a</span></code> becomes <code class="docutils literal notranslate"><span class="pre">c=True,</span> <span class="pre">f=&quot;a&quot;</span></code></p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -574,7 +856,7 @@ as single-letter boolean options, e.g.
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lfc._vendor.argread.readkeys">
-<span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">readkeys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.readkeys" title="Permalink to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lfc._vendor.argread.</span></span><span class="sig-name descname"><span class="pre">readkeys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc._vendor.argread.readkeys" title="Link to this definition">¶</a></dt>
 <dd><p>Parse args where <code class="docutils literal notranslate"><span class="pre">-cj</span></code> becomes <code class="docutils literal notranslate"><span class="pre">cj=True</span></code></p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -615,10 +897,10 @@ as single-letter boolean options, e.g.
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/NASA_logo.png" alt="Logo"/>
+              <img class="logo" src="../../_static/NASA_logo.png" alt="Logo of lfc"/>
             </a></p>
   <div>
     <h4>Previous topic</h4>
@@ -637,7 +919,7 @@ as single-letter boolean options, e.g.
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../../search.html" method="get">
@@ -645,13 +927,13 @@ as single-letter boolean options, e.g.
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">

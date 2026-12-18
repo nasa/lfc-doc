@@ -1,27 +1,26 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>lfcrepo: Interface to git repos with large-file control &#8212; lfc: a git extension for large files</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/sphinx_highlight.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinxdoc.css?v=34905f61" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <script src="../_static/documentation_options.js?v=72d88caf"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
     <link rel="icon" href="../_static/NASA_logo_icon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="lfcclone: Command-line interface for lfc-clone" href="lfcclone.html" />
+    <link rel="next" title="lfcerror: Errors for lfc modules" href="lfcerror.html" />
     <link rel="prev" title="cli: Command-line interface to lfc" href="cli.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -31,7 +30,7 @@
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="lfcclone.html" title="lfcclone: Command-line interface for lfc-clone"
+          <a href="lfcerror.html" title="lfcerror: Errors for lfc modules"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="cli.html" title="cli: Command-line interface to lfc"
@@ -47,15 +46,15 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <span class="target" id="module-lfc.lfcrepo"></span><section id="lfcrepo-interface-to-git-repos-with-large-file-control">
-<h1><code class="docutils literal notranslate"><span class="pre">lfcrepo</span></code>: Interface to git repos with large-file control<a class="headerlink" href="#lfcrepo-interface-to-git-repos-with-large-file-control" title="Permalink to this heading">¶</a></h1>
+  <section id="lfcrepo-interface-to-git-repos-with-large-file-control">
+<span id="module-lfc.lfcrepo"></span><h1><code class="docutils literal notranslate"><span class="pre">lfcrepo</span></code>: Interface to git repos with large-file control<a class="headerlink" href="#lfcrepo-interface-to-git-repos-with-large-file-control" title="Link to this heading">¶</a></h1>
 <p>This module provides the <a class="reference internal" href="#lfc.lfcrepo.LFCRepo" title="lfc.lfcrepo.LFCRepo"><code class="xref py py-class docutils literal notranslate"><span class="pre">LFCRepo</span></code></a>, which provides tools for
 interacting with Git repositories. This includes actions to hash, store,
 and transfer large files tracked with <code class="docutils literal notranslate"><span class="pre">lfc</span></code>.</p>
 </section>
 <dl class="py class">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lfc.lfcrepo.</span></span><span class="sig-name descname"><span class="pre">LFCRepo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo" title="Permalink to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lfc.lfcrepo.</span></span><span class="sig-name descname"><span class="pre">LFCRepo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo" title="Link to this definition">¶</a></dt>
 <dd><p>LFC interface to individual repositories</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -72,14 +71,14 @@ and transfer large files tracked with <code class="docutils literal notranslate"
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.bare">
-<span class="sig-name descname"><span class="pre">bare</span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.bare" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">bare</span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.bare" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> | <code class="docutils literal notranslate"><span class="pre">False</span></code> –
 Whether this instance is in a bare repository</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.check_cache">
-<span class="sig-name descname"><span class="pre">check_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flfc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.check_cache" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">check_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flfc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.check_cache" title="Link to this definition">¶</a></dt>
 <dd><p>Check if large file is in local cache</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -110,8 +109,37 @@ Whether this instance is in a bare repository</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.check_remote_cache">
+<span class="sig-name descname"><span class="pre">check_remote_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.check_remote_cache" title="Link to this definition">¶</a></dt>
+<dd><p>Check if a file is in a remote’s cache</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">is_cached</span> <span class="o">=</span> <span class="n">repo</span><span class="o">.</span><span class="n">check_remote_cache</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">remote</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>fname</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of file to check</p>
+</dd>
+<dt><em>remote</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of large file remote</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>is_cached</em>: <a class="reference internal" href="python.html#bool" title="bool"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></dt><dd><p>Whether <em>fname</em> is represented in cache of <em>remote</em></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.close_lfc_portal">
-<span class="sig-name descname"><span class="pre">close_lfc_portal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.close_lfc_portal" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">close_lfc_portal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.close_lfc_portal" title="Link to this definition">¶</a></dt>
 <dd><p>Close large file transfer portal, if any</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -137,8 +165,37 @@ Whether this instance is in a bare repository</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.find_ignored_files">
+<span class="sig-name descname"><span class="pre">find_ignored_files</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.find_ignored_files" title="Link to this definition">¶</a></dt>
+<dd><p>Find ignored files that aren’t in ignored folders or LFC</p>
+<p>Only files in the current folder or a subfolder thereof are
+considered. Files that are themselves ignored are reported, but
+files within an ignored folder are not. Working copies of large
+files tracked by LFC and files in <code class="docutils literal notranslate"><span class="pre">.lfc/</span></code> are skipped.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">filelist</span> <span class="o">=</span> <span class="n">repo</span><span class="o">.</span><span class="n">find_ignored_files</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>filelist</em>: <a class="reference internal" href="python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Names of ignored files relative to current folder</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.find_lfc_files">
-<span class="sig-name descname"><span class="pre">find_lfc_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.find_lfc_files" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">find_lfc_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.find_lfc_files" title="Link to this definition">¶</a></dt>
 <dd><p>Find all large file stubs</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -181,8 +238,38 @@ Whether this instance is in a bare repository</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.find_lfc_modified">
+<span class="sig-name descname"><span class="pre">find_lfc_modified</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.find_lfc_modified" title="Link to this definition">¶</a></dt>
+<dd><p>Find large files whose working copy has been updated</p>
+<p>Large files that are not checked out are not reported.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">filelist</span> <span class="o">=</span> <span class="n">repo</span><span class="o">.</span><span class="n">find_lfc_modified</span><span class="p">(</span><span class="o">*</span><span class="n">fnames</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>fnames</em>: <a class="reference internal" href="python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Names or wildcard patterns of large files to check</p>
+</dd>
+<dt><em>mode</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <code class="docutils literal notranslate"><span class="pre">1</span></code> | <code class="docutils literal notranslate"><span class="pre">2</span></code> | <code class="docutils literal notranslate"><span class="pre">3</span></code></dt><dd><p>Only check large files with this LFC mode</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>filelist</em>: <a class="reference internal" href="python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Names of modified large files (without <code class="docutils literal notranslate"><span class="pre">.lfc</span></code>)</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.genr8_hash">
-<span class="sig-name descname"><span class="pre">genr8_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_hash" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">genr8_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_hash" title="Link to this definition">¶</a></dt>
 <dd><p>Calculate SHA-256 hex digest of a file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -214,7 +301,7 @@ Whether this instance is in a bare repository</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.genr8_lfc_filename">
-<span class="sig-name descname"><span class="pre">genr8_lfc_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_lfc_filename" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">genr8_lfc_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_lfc_filename" title="Link to this definition">¶</a></dt>
 <dd><p>Produce name of large file stub</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -248,7 +335,7 @@ Whether this instance is in a bare repository</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.genr8_lfc_glob">
-<span class="sig-name descname"><span class="pre">genr8_lfc_glob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_lfc_glob" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">genr8_lfc_glob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_lfc_glob" title="Link to this definition">¶</a></dt>
 <dd><p>Generate list of <code class="docutils literal notranslate"><span class="pre">.lfc</span></code> files matchin one or more pattern</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -277,7 +364,7 @@ Whether this instance is in a bare repository</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.genr8_lfc_ofilename">
-<span class="sig-name descname"><span class="pre">genr8_lfc_ofilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_lfc_ofilename" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">genr8_lfc_ofilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.genr8_lfc_ofilename" title="Link to this definition">¶</a></dt>
 <dd><p>Produce name of original large file</p>
 <p>This strips the <code class="docutils literal notranslate"><span class="pre">.lfc</span></code> or <code class="docutils literal notranslate"><span class="pre">.dvc</span></code> extension if necessary.</p>
 <dl class="field-list">
@@ -310,7 +397,7 @@ Whether this instance is in a bare repository</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_cachedir">
-<span class="sig-name descname"><span class="pre">get_cachedir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_cachedir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_cachedir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_cachedir" title="Link to this definition">¶</a></dt>
 <dd><p>Get name of large file cache folder</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -341,7 +428,7 @@ Whether this instance is in a bare repository</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfc_autopull">
-<span class="sig-name descname"><span class="pre">get_lfc_autopull</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_autopull" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_lfc_autopull</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_autopull" title="Link to this definition">¶</a></dt>
 <dd><p>Get the LFC mode for auto-pull</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: do not auto-pull files</p></li>
@@ -371,7 +458,7 @@ Whether this instance is in a bare repository</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfc_autopush">
-<span class="sig-name descname"><span class="pre">get_lfc_autopush</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_autopush" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_lfc_autopush</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_autopush" title="Link to this definition">¶</a></dt>
 <dd><p>Get the LFC mode for auto-push</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: do not auto-push files</p></li>
@@ -401,7 +488,7 @@ Whether this instance is in a bare repository</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfc_configfile">
-<span class="sig-name descname"><span class="pre">get_lfc_configfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_configfile" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_lfc_configfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_configfile" title="Link to this definition">¶</a></dt>
 <dd><p>Get name of LFC configuration file</p>
 <p>In a bare repo, this will return the path relative to the root,
 e.g. <code class="docutils literal notranslate"><span class="pre">&quot;.lfc/config&quot;</span></code>. In a working repo, it will return the
@@ -437,7 +524,7 @@ absolute path.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfc_ext">
-<span class="sig-name descname"><span class="pre">get_lfc_ext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vdef</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.lfc'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_ext" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_lfc_ext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vdef</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.lfc'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_ext" title="Link to this definition">¶</a></dt>
 <dd><p>Get name of large file utility</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -470,7 +557,7 @@ absolute path.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfc_hash">
-<span class="sig-name descname"><span class="pre">get_lfc_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_hash" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_lfc_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_hash" title="Link to this definition">¶</a></dt>
 <dd><p>Get hash code used by LFC for a large file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -503,8 +590,40 @@ absolute path.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfc_remote_hosts">
+<span class="sig-name descname"><span class="pre">get_lfc_remote_hosts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_remote_hosts" title="Link to this definition">¶</a></dt>
+<dd><p>Get list of hosts on which <em>remote</em> is local</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hosts</span> <span class="o">=</span> <span class="n">repo</span><span class="o">.</span><span class="n">get_lfc_remote_hosts</span><span class="p">(</span><span class="n">remote</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>remote</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of remote</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>hosts</em>: <a class="reference internal" href="python.html#list" title="list"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>List of hostname regular expressions</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Versions<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p>2024-09-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfc_remote_url">
-<span class="sig-name descname"><span class="pre">get_lfc_remote_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_remote_url" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_lfc_remote_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfc_remote_url" title="Link to this definition">¶</a></dt>
 <dd><p>Get URL for a large file client remote</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -522,7 +641,8 @@ absolute path.</p>
 </dd>
 <dt class="field-odd">Outputs<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><em>url</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Path to LFC remote, either local or SSH</p>
+<dt><em>url</em>: <code class="docutils literal notranslate"><span class="pre">None</span></code> | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Path to LFC remote, either local or SSH; <code class="docutils literal notranslate"><span class="pre">None</span></code> if
+<em>remote</em> not given and no default remote set</p>
 </dd>
 </dl>
 </dd>
@@ -530,6 +650,8 @@ absolute path.</p>
 <dd class="field-even"><ul class="simple">
 <li><p>2022-12-22 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
 <li><p>2023-03-17 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; remote -&gt; local <em>url</em> check</p></li>
+<li><p>2024-09-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.2; add local hosts</p></li>
+<li><p>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.3; <code class="docutils literal notranslate"><span class="pre">None</span></code> output if unset</p></li>
 </ul>
 </dd>
 </dl>
@@ -537,7 +659,7 @@ absolute path.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.get_lfcdir">
-<span class="sig-name descname"><span class="pre">get_lfcdir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfcdir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_lfcdir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.get_lfcdir" title="Link to this definition">¶</a></dt>
 <dd><p>Get path to large file root dir</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -567,13 +689,13 @@ absolute path.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.gitdir">
-<span class="sig-name descname"><span class="pre">gitdir</span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.gitdir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">gitdir</span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.gitdir" title="Link to this definition">¶</a></dt>
 <dd><p><a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> – Absolute path to root directory</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_add">
-<span class="sig-name descname"><span class="pre">lfc_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_add" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_add" title="Link to this definition">¶</a></dt>
 <dd><p>Add one or more large files</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -592,6 +714,11 @@ absolute path.</p>
 <dt class="field-odd">Versions<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p>2022-12-28 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><dl class="simple">
+<dt>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; progress indicators only</dt><dd><p>shown if STDOUT is a terminal</p>
+</dd>
+</dl>
+</li>
 </ul>
 </dd>
 </dl>
@@ -599,7 +726,7 @@ absolute path.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_checkout">
-<span class="sig-name descname"><span class="pre">lfc_checkout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_checkout" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_checkout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_checkout" title="Link to this definition">¶</a></dt>
 <dd><p>Checkout one or more large files from current <code class="docutils literal notranslate"><span class="pre">.lfc</span></code> stub</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -620,6 +747,39 @@ absolute path.</p>
 <dt class="field-odd">Versions<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p>2023-10-24 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><p>2025-06-12 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; remove req for 1+ fname</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_clean">
+<span class="sig-name descname"><span class="pre">lfc_clean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#bool" title="bool"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_clean" title="Link to this definition">¶</a></dt>
+<dd><p>Delete orphan files from local cache if present on remote</p>
+<p>A file in the local cache is deleted only if (a) no current
+<code class="docutils literal notranslate"><span class="pre">.lfc</span></code> file (see <code class="docutils literal notranslate"><span class="pre">lfc</span> <span class="pre">ls-files</span></code>) points to it and (b) it is
+present on the selected remote, since anything deleted from the
+local cache can be recovered from the remote.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">repo</span><span class="o">.</span><span class="n">lfc_clean</span><span class="p">(</span><span class="n">remote</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>remote</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of remote to check (else use default remote)</p>
+</dd>
+<dt><em>quiet</em>: <code class="docutils literal notranslate"><span class="pre">True</span></code> | {<code class="docutils literal notranslate"><span class="pre">False</span></code>}</dt><dd><p>Option to suppress STDOUT status messages</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
 </ul>
 </dd>
 </dl>
@@ -627,7 +787,7 @@ absolute path.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_config_get">
-<span class="sig-name descname"><span class="pre">lfc_config_get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fullopt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vdef</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_config_get" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_config_get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fullopt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vdef</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_config_get" title="Link to this definition">¶</a></dt>
 <dd><p>Get an option from the large file client configuration</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -669,7 +829,7 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_config_set">
-<span class="sig-name descname"><span class="pre">lfc_config_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fullopt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_config_set" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_config_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fullopt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_config_set" title="Link to this definition">¶</a></dt>
 <dd><p>Set an LFC configuration setting</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -697,7 +857,7 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_init">
-<span class="sig-name descname"><span class="pre">lfc_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_init" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_init" title="Link to this definition">¶</a></dt>
 <dd><p>Initialize a git repo for Large File Control</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -722,7 +882,7 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_install_hooks">
-<span class="sig-name descname"><span class="pre">lfc_install_hooks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_install_hooks" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_install_hooks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_install_hooks" title="Link to this definition">¶</a></dt>
 <dd><p>Install full set of git-hooks for this repo</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -741,7 +901,7 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_install_post_merge">
-<span class="sig-name descname"><span class="pre">lfc_install_post_merge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_install_post_merge" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_install_post_merge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_install_post_merge" title="Link to this definition">¶</a></dt>
 <dd><p>Install <code class="docutils literal notranslate"><span class="pre">post-merge</span></code> hook to auto-pull mode=2 files</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -760,7 +920,7 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_install_pre_push">
-<span class="sig-name descname"><span class="pre">lfc_install_pre_push</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_install_pre_push" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_install_pre_push</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_install_pre_push" title="Link to this definition">¶</a></dt>
 <dd><p>Install <code class="docutils literal notranslate"><span class="pre">pre-push</span></code> hook to auto-push some files</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -778,8 +938,36 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_publish">
+<span class="sig-name descname"><span class="pre">lfc_publish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_publish" title="Link to this definition">¶</a></dt>
+<dd><p>Add and push one or more large files to remote cache</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">repo</span><span class="o">.</span><span class="n">lfc_publish</span><span class="p">(</span><span class="o">*</span><span class="n">fnames</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>fnames</em>: <a class="reference internal" href="python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Names or wildcard patterns of files</p>
+</dd>
+<dt><em>mode</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <code class="docutils literal notranslate"><span class="pre">1</span></code> | <code class="docutils literal notranslate"><span class="pre">2</span></code></dt><dd><p>LFC file mode:</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2025-07-22 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_pull">
-<span class="sig-name descname"><span class="pre">lfc_pull</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_pull" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_pull</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_pull" title="Link to this definition">¶</a></dt>
 <dd><p>Pull one or more large files from remote cache</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -803,6 +991,43 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 <dd class="field-odd"><ul class="simple">
 <li><p>2022-12-28 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
 <li><p>2023-11-08 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; add <em>mode</em></p></li>
+<li><dl class="simple">
+<dt>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.2; progress indicators only</dt><dd><p>shown if STDOUT is a terminal</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_purge">
+<span class="sig-name descname"><span class="pre">lfc_purge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_purge" title="Link to this definition">¶</a></dt>
+<dd><p>Purge one or more large files from working copy and cache</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">repo</span><span class="o">.</span><span class="n">lfc_purge</span><span class="p">(</span><span class="o">*</span><span class="n">fnames</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>fnames</em>: <a class="reference internal" href="python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Names or wildcard patterns of files</p>
+</dd>
+<dt><em>remote</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of remote to check</p>
+</dd>
+<dt><em>force</em>: <code class="docutils literal notranslate"><span class="pre">True</span></code> | {<code class="docutils literal notranslate"><span class="pre">False</span></code>}</dt><dd><p>Option to purge w/o checking <em>remote</em></p>
+</dd>
+<dt><em>quiet</em>: <code class="docutils literal notranslate"><span class="pre">True</span></code> | {<code class="docutils literal notranslate"><span class="pre">False</span></code>}</dt><dd><p>Option to suppress STDOUT status messages</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2024-10-12 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
 </ul>
 </dd>
 </dl>
@@ -810,7 +1035,7 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_push">
-<span class="sig-name descname"><span class="pre">lfc_push</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_push" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_push</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_push" title="Link to this definition">¶</a></dt>
 <dd><p>Push one or more large files to remote cache</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -829,6 +1054,11 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 <dt class="field-odd">Versions<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p>2022-12-28 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><dl class="simple">
+<dt>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; progress indicators only</dt><dd><p>shown if STDOUT is a terminal</p>
+</dd>
+</dl>
+</li>
 </ul>
 </dd>
 </dl>
@@ -836,7 +1066,7 @@ missing from the LFC config (unless <em>vdef</em> is set)</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_replace_dvc">
-<span class="sig-name descname"><span class="pre">lfc_replace_dvc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_replace_dvc" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_replace_dvc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_replace_dvc" title="Link to this definition">¶</a></dt>
 <dd><p>Fully subsitute local large file control in place of DVC</p>
 <p>This command will move all <code class="docutils literal notranslate"><span class="pre">.dvc</span></code> metadata stub files to the
 same name but with <code class="docutils literal notranslate"><span class="pre">.lfc</span></code> as the extension. It will also move
@@ -872,7 +1102,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_set_mode">
-<span class="sig-name descname"><span class="pre">lfc_set_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_set_mode" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_set_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_set_mode" title="Link to this definition">¶</a></dt>
 <dd><p>Set LFC mode for one or more files</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -893,7 +1123,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_show">
-<span class="sig-name descname"><span class="pre">lfc_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_show" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">lfc_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_show" title="Link to this definition">¶</a></dt>
 <dd><p>Show the contents of an LFC file from a local cache</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -926,8 +1156,65 @@ utilize the old ones and have the two intermixed.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_status">
+<span class="sig-name descname"><span class="pre">lfc_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_status" title="Link to this definition">¶</a></dt>
+<dd><p>Print status of large files and stray ignored files</p>
+<p>This first lists any large files whose working copy differs from
+the version recorded in the corresponding <code class="docutils literal notranslate"><span class="pre">.lfc</span></code> file. Then it
+lists any files that are ignored by git but not within an
+ignored folder and not tracked by LFC.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">repo</span><span class="o">.</span><span class="n">lfc_status</span><span class="p">(</span><span class="o">*</span><span class="n">fnames</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">short</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>fnames</em>: <a class="reference internal" href="python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Names or wildcard patterns of large files to check</p>
+</dd>
+<dt><em>mode</em>: {<code class="docutils literal notranslate"><span class="pre">None</span></code>} | <code class="docutils literal notranslate"><span class="pre">1</span></code> | <code class="docutils literal notranslate"><span class="pre">2</span></code> | <code class="docutils literal notranslate"><span class="pre">3</span></code></dt><dd><p>Only check large files with this LFC mode</p>
+</dd>
+<dt><em>short</em>: <code class="docutils literal notranslate"><span class="pre">True</span></code> | {<code class="docutils literal notranslate"><span class="pre">False</span></code>}</dt><dd><p>Print one line per file with <code class="docutils literal notranslate"><span class="pre">M</span></code> or <code class="docutils literal notranslate"><span class="pre">U</span></code> status code</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.lfc_uncache">
+<span class="sig-name descname"><span class="pre">lfc_uncache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fnames</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.lfc_uncache" title="Link to this definition">¶</a></dt>
+<dd><p>Delete file from cache if working file present</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">repo</span><span class="o">.</span><span class="n">lfc_purge</span><span class="p">(</span><span class="o">*</span><span class="n">fnames</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>fnames</em>: <a class="reference internal" href="python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>Names or wildcard patterns of files</p>
+</dd>
+<dt><em>quiet</em>: <code class="docutils literal notranslate"><span class="pre">True</span></code> | {<code class="docutils literal notranslate"><span class="pre">False</span></code>}</dt><dd><p>Option to suppress STDOUT status messages</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2025-07-22 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.list_lfc_remotes">
-<span class="sig-name descname"><span class="pre">list_lfc_remotes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.list_lfc_remotes" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">list_lfc_remotes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#list" title="list"><span class="pre">list</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.list_lfc_remotes" title="Link to this definition">¶</a></dt>
 <dd><p>List all large file remote names</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -954,7 +1241,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.make_cachedir">
-<span class="sig-name descname"><span class="pre">make_cachedir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.make_cachedir" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">make_cachedir</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.make_cachedir" title="Link to this definition">¶</a></dt>
 <dd><p>Create large file cache folder if necessary</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -978,7 +1265,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.make_lfc_config">
-<span class="sig-name descname"><span class="pre">make_lfc_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.make_lfc_config" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">make_lfc_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.make_lfc_config" title="Link to this definition">¶</a></dt>
 <dd><p>Read large file client config file, or access current</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1008,7 +1295,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.make_lfc_portal">
-<span class="sig-name descname"><span class="pre">make_lfc_portal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="shellutils.html#lfc._vendor.gitutils._vendor.shellutils.SSHPortal" title="lfc._vendor.gitutils._vendor.shellutils.SSHPortal"><span class="pre">SSHPortal</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.make_lfc_portal" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">make_lfc_portal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="shellutils.html#lfc._vendor.gitutils._vendor.shellutils.SSHPortal" title="lfc._vendor.gitutils._vendor.shellutils.SSHPortal"><span class="pre">SSHPortal</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.make_lfc_portal" title="Link to this definition">¶</a></dt>
 <dd><p>Open SSH/SFTP portal for large files</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1041,7 +1328,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.read_lfc_config">
-<span class="sig-name descname"><span class="pre">read_lfc_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.read_lfc_config" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">read_lfc_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.read_lfc_config" title="Link to this definition">¶</a></dt>
 <dd><p>Read large file client config file, even on bare repo</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1071,7 +1358,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.read_lfc_file">
-<span class="sig-name descname"><span class="pre">read_lfc_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.read_lfc_file" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">read_lfc_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.read_lfc_file" title="Link to this definition">¶</a></dt>
 <dd><p>Read status information from large file stub</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1115,7 +1402,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.read_lfc_mode">
-<span class="sig-name descname"><span class="pre">read_lfc_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.read_lfc_mode" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">read_lfc_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ext</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.read_lfc_mode" title="Link to this definition">¶</a></dt>
 <dd><p>Read LFC file mode for a tracked file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1153,7 +1440,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.resolve_lfc_remote_name">
-<span class="sig-name descname"><span class="pre">resolve_lfc_remote_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.resolve_lfc_remote_name" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">resolve_lfc_remote_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.resolve_lfc_remote_name" title="Link to this definition">¶</a></dt>
 <dd><p>Resolve default LFC remote, if necessary</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1171,13 +1458,15 @@ utilize the old ones and have the two intermixed.</p>
 </dd>
 <dt class="field-odd">Outputs<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><em>remotename</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Either <em>remote</em> or LFC setting for <em>core.remote</em></p>
+<dt><em>remotename</em>: <code class="docutils literal notranslate"><span class="pre">None</span></code> | <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Either <em>remote</em>, LFC setting for <em>core.remote</em>, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> if <em>remote</em> not given and <em>core.remote</em> unset</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Versions<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p>2022-12-22 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><p>2026-10-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; fallback for unset remote</p></li>
 </ul>
 </dd>
 </dl>
@@ -1185,7 +1474,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.rm_lfc_remote">
-<span class="sig-name descname"><span class="pre">rm_lfc_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.rm_lfc_remote" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">rm_lfc_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.rm_lfc_remote" title="Link to this definition">¶</a></dt>
 <dd><p>Remove a large file client remote, if possible</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1214,7 +1503,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.set_lfc_remote">
-<span class="sig-name descname"><span class="pre">set_lfc_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.set_lfc_remote" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">set_lfc_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.set_lfc_remote" title="Link to this definition">¶</a></dt>
 <dd><p>Add or set URL of an LFC remote</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1237,6 +1526,35 @@ utilize the old ones and have the two intermixed.</p>
 <dt class="field-odd">Versions<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p>2022-12-25 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
+<li><p>2024-09-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.1; offload _get_config_remote</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.set_lfc_remote_hosts">
+<span class="sig-name descname"><span class="pre">set_lfc_remote_hosts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">remote</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">hosts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.set_lfc_remote_hosts" title="Link to this definition">¶</a></dt>
+<dd><p>Add or set list of host name patterns where remote is local</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">repo</span><span class="o">.</span><span class="n">set_lfc_remote_hosts</span><span class="p">(</span><span class="n">remote</span><span class="p">,</span> <span class="o">*</span><span class="n">hosts</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>repo</em>: <code class="xref py py-class docutils literal notranslate"><span class="pre">GitRepo</span></code></dt><dd><p>Interface to git repository</p>
+</dd>
+<dt><em>remote</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of LFC remote</p>
+</dd>
+<dt><em>hosts</em>: <a class="reference internal" href="python.html#tuple" title="tuple"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</dt><dd><p>List of hostname regular expressions</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Versions<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p>2024-09-16 <code class="docutils literal notranslate"><span class="pre">&#64;ddalle</span></code>: v1.0</p></li>
 </ul>
 </dd>
 </dl>
@@ -1244,7 +1562,7 @@ utilize the old ones and have the two intermixed.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="lfc.lfcrepo.LFCRepo.write_lfc_config">
-<span class="sig-name descname"><span class="pre">write_lfc_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.write_lfc_config" title="Permalink to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">write_lfc_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.LFCRepo.write_lfc_config" title="Link to this definition">¶</a></dt>
 <dd><p>Write current large file configuration to file</p>
 <dl class="field-list">
 <dt class="field-odd">Call<span class="colon">:</span></dt>
@@ -1270,16 +1588,83 @@ utilize the old ones and have the two intermixed.</p>
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="lfc.lfcrepo.copyfile">
+<span class="sig-prename descclassname"><span class="pre">lfc.lfcrepo.</span></span><span class="sig-name descname"><span class="pre">copyfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fsrc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ftarg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.copyfile" title="Link to this definition">¶</a></dt>
+<dd><p>Copy files while respecting local access control lists</p>
+<p>This is different from <code class="xref py py-func docutils literal notranslate"><span class="pre">shutil.copyfile()</span></code>, which will create
+<em>ftarg</em> with the same permissions as <em>fsrc</em>.</p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">copyfile</span><span class="p">(</span><span class="n">fsrc</span><span class="p">,</span> <span class="n">ftarg</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>fsrc</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of file to copy</p>
+</dd>
+<dt><em>ftarg</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of destination file or folder</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lfc.lfcrepo.set_older">
+<span class="sig-prename descclassname"><span class="pre">lfc.lfcrepo.</span></span><span class="sig-name descname"><span class="pre">set_older</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">newfile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lfc.lfcrepo.set_older" title="Link to this definition">¶</a></dt>
+<dd><p>Set modification time of <em>fname</em> to be older than <em>newfile</em></p>
+<dl class="field-list">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">set_older</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">newfile</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>fname</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of file to (potentially) modify</p>
+</dd>
+<dt><em>newfile</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>File to use as maximum modtime for <em>fname</em></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lfc.lfcrepo.set_readonly">
+<span class="sig-prename descclassname"><span class="pre">lfc.lfcrepo.</span></span><span class="sig-name descname"><span class="pre">set_readonly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="python.html#str" title="str"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="python.html#int" title="int"><span class="pre">int</span></a></span></span><a class="headerlink" href="#lfc.lfcrepo.set_readonly" title="Link to this definition">¶</a></dt>
+<dd><p>Set a file to be read-only, POSIX or Windows</p>
+<dl class="field-list simple">
+<dt class="field-odd">Call<span class="colon">:</span></dt>
+<dd class="field-odd"><p>&gt;&gt; st_mode = set_readonly(fname)</p>
+</dd>
+<dt class="field-even">Inputs<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><em>fname</em>: <a class="reference internal" href="python.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Name of file to modify</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><em>st_mode</em>: <a class="reference internal" href="python.html#int" title="int"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></dt><dd><p>Updated permissions of <em>fname</em></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
 
 
             <div class="clearer"></div>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/NASA_logo.png" alt="Logo"/>
+              <img class="logo" src="../_static/NASA_logo.png" alt="Logo of lfc"/>
             </a></p>
   <div>
     <h4>Previous topic</h4>
@@ -1288,8 +1673,8 @@ utilize the old ones and have the two intermixed.</p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="lfcclone.html"
-                          title="next chapter"><code class="docutils literal notranslate"><span class="pre">lfcclone</span></code>: Command-line interface for <code class="docutils literal notranslate"><span class="pre">lfc-clone</span></code></a></p>
+    <p class="topless"><a href="lfcerror.html"
+                          title="next chapter"><code class="docutils literal notranslate"><span class="pre">lfcerror</span></code>: Errors for <code class="xref py py-mod docutils literal notranslate"><span class="pre">lfc</span></code> modules</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -1298,7 +1683,7 @@ utilize the old ones and have the two intermixed.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="../search.html" method="get">
@@ -1306,13 +1691,13 @@ utilize the old ones and have the two intermixed.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
+</search>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -1322,7 +1707,7 @@ utilize the old ones and have the two intermixed.</p>
           <a href="../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="lfcclone.html" title="lfcclone: Command-line interface for lfc-clone"
+          <a href="lfcerror.html" title="lfcerror: Errors for lfc modules"
              >next</a> |</li>
         <li class="right" >
           <a href="cli.html" title="cli: Command-line interface to lfc"
